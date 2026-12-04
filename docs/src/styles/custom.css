@@ -1,13 +1,31 @@
-/* Griglia ordinata per le card delle applicazioni */
+/* Allarga l'area centrale e riduce i margini laterali di Starlight */
+:root {
+  --sl-content-width: 100% !important;
+}
+
+.main-pane > main > .sl-container {
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 1.5rem;
+}
+
+/* Griglia a 2 colonne su desktop/tablet, 1 colonna su mobile */
 .apps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
+  width: 100%;
   margin-top: 1.5rem;
   align-items: stretch;
 }
 
-/* Singola card (TUNNEL, NPM, WORKERS, SSH) */
+@media (max-width: 680px) {
+  .apps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Singola card */
 .app-col {
   background: var(--sl-color-bg-nav, #ffffff);
   border: 1px solid color-mix(in srgb, var(--sl-color-gray-5, #d1d5db) 65%, transparent);
@@ -42,7 +60,7 @@
   border-bottom: 1px solid color-mix(in srgb, var(--sl-color-gray-5, #e5e7eb) 60%, transparent);
 }
 
-/* Lista dei link interni */
+/* Elenco link interni */
 .app-col ul {
   list-style: none;
   padding: 0;
@@ -53,7 +71,7 @@
 }
 
 .app-col li a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   padding: 0.5rem 0.65rem;
@@ -62,6 +80,8 @@
   font-size: 0.92rem;
   font-weight: 500;
   color: inherit;
+  width: 100%;
+  box-sizing: border-box;
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -70,7 +90,12 @@
   transform: translateX(3px);
 }
 
-/* Piccola barra colorata in alto per distinguere le 4 categorie */
+.app-col li a img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Barre colorate in alto per distinguere le sezioni */
 .app-col.col-tunnel { border-top: 4px solid #f59e0b; }
 .app-col.col-npm    { border-top: 4px solid #10b981; }
 .app-col.col-worker { border-top: 4px solid #f97316; }
