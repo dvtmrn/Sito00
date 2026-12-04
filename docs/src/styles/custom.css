@@ -1,79 +1,77 @@
-/* Nasconde di default gli elementi dentro il 2° e 3° gruppo della sidebar */
-sl-sidebar-state-persist > ul > li:nth-child(2) > ul,
-sl-sidebar-state-persist > ul > li:nth-child(2) > div:last-child,
-sl-sidebar-state-persist > ul > li:nth-child(3) > ul,
-sl-sidebar-state-persist > ul > li:nth-child(3) > div:last-child {
-  display: none !important;
-}
-
-/* Li mostra quando passi con il mouse (hover) o metti il focus sul gruppo */
-sl-sidebar-state-persist > ul > li:nth-child(2):hover > ul,
-sl-sidebar-state-persist > ul > li:nth-child(2):focus-within > ul,
-sl-sidebar-state-persist > ul > li:nth-child(2):hover > div:last-child,
-sl-sidebar-state-persist > ul > li:nth-child(2):focus-within > div:last-child,
-sl-sidebar-state-persist > ul > li:nth-child(3):hover > ul,
-sl-sidebar-state-persist > ul > li:nth-child(3):focus-within > ul,
-sl-sidebar-state-persist > ul > li:nth-child(3):hover > div:last-child,
-sl-sidebar-state-persist > ul > li:nth-child(3):focus-within > div:last-child {
-  display: block !important;
-}
-
-/* Cursore a manina sui gruppi a tendina */
-sl-sidebar-state-persist > ul > li:nth-child(2),
-sl-sidebar-state-persist > ul > li:nth-child(3) {
-  cursor: pointer;
-}
-
-/* Griglia a 3 colonne per la pagina Applicazioni */
-.app-grid-3 {
+/* Griglia ordinata per le card delle applicazioni */
+.apps-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
   margin-top: 1.5rem;
+  align-items: stretch;
 }
 
+/* Singola card (TUNNEL, NPM, WORKERS, SSH) */
 .app-col {
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--sl-color-bg-nav);
+  background: var(--sl-color-bg-nav, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--sl-color-gray-5, #d1d5db) 65%, transparent);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
 }
 
+.app-col:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--sl-color-accent, #3b82f6);
+}
+
+/* Titolo e sottotitolo della card */
 .app-col h2 {
-  margin-top: 0;
-  margin-bottom: 0.25rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.25rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.app-col p {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-  opacity: 0.8;
+.app-col > p {
+  margin: 0 0 1rem 0;
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-3, #6b7280);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--sl-color-gray-5, #e5e7eb) 60%, transparent);
 }
 
+/* Lista dei link interni */
 .app-col ul {
   list-style: none;
-  padding-left: 0;
+  padding: 0;
   margin: 0;
-}
-
-.app-col li {
-  margin-bottom: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .app-col li a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
   text-decoration: none;
-  font-weight: 600;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: inherit;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .app-col li a:hover {
-  text-decoration: underline;
+  background-color: color-mix(in srgb, var(--sl-color-accent, #3b82f6) 12%, transparent);
+  transform: translateX(3px);
 }
 
-/* Su schermi stretti o smartphone torna a 1 colonna */
-@media (max-width: 900px) {
-  .app-grid-3 {
-    grid-template-columns: 1fr;
-  }
-}
+/* Piccola barra colorata in alto per distinguere le 4 categorie */
+.app-col.col-tunnel { border-top: 4px solid #f59e0b; }
+.app-col.col-npm    { border-top: 4px solid #10b981; }
+.app-col.col-worker { border-top: 4px solid #f97316; }
+.app-col.col-ssh    { border-top: 4px solid #6366f1; }
