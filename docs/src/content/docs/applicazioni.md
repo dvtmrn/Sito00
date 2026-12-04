@@ -35,4 +35,14 @@ tableOfContents: false
       <li><a href="https://true.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">🧊 TrueNAS Scale</a></li>
     </ul>
   </div>
+
+  <div class="app-col">
+    <h2>SSH</h2>
+    <p>Accesso terminale</p>
+    <ul>
+      <li><a href="https://fbq.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">📁 FileBrowser Quantum</a></li>
+      <li><a href="https://sftpgo.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">🗂️ SFTPGo</a></li>
+      <li><a href="https://true.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">🧊 TrueNAS Scale</a></li>
+    </ul>
+  </div>
 </div>
