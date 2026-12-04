@@ -21,11 +21,11 @@ export default defineConfig({
               label: 'Home',
               link: '/',
             },
-            'getting-started',
             {
               label: 'Applicazioni',
               link: '/applicazioni/',
             },
+            'getting-started',
           ],
         }),
       ],
@@ -75,14 +75,9 @@ export default defineConfig({
           ],
         },
       ],
-      social: [
-        { href: 'https://github.com/adrian-ub/starlight-theme-black', icon: 'github', label: 'GitHub' },
-      ],
       title: 'DVTMRN',
       locales: {
-        root: { label: 'English', lang: 'en' },
-        es: { label: 'Español', lang: 'es' },
-        it: { label: 'Italiano', lang: 'it' },
+        root: { label: 'Italiano', lang: 'it' },
       },
     }),
   ],
