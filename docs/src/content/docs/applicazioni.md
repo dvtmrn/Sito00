@@ -40,8 +40,8 @@ tableOfContents: false
     <h2>SSH</h2>
     <p>Accesso terminale</p>
     <ul>
-      <li><a href="https://sshr.dvtmrn.com" target="_blank" rel="noopener noreferrer">📁 FileBrowser Quantum</a></li>
-      <li><a href="https://ssht.dvtmrn.com" target="_blank" rel="noopener noreferrer">🗂️ SFTPGo</a></li>
+      <li><a href="https://sshr.dvtmrn.com" target="_blank" rel="noopener noreferrer">🖥️ SSH Raspberry</a></li>
+      <li><a href="https://ssht.dvtmrn.com" target="_blank" rel="noopener noreferrer">🖥️ SSH TrueNas</a></li>
       </ul>
   </div>
 </div>
