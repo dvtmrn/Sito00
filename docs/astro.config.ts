@@ -25,8 +25,6 @@ export default defineConfig({
               label: 'Device',
               link: '/device/',
             },
-
-            
             'utility',
           ],
         }),
