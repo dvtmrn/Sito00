@@ -18,10 +18,6 @@ export default defineConfig({
         starlightThemeBlack({
           navLinks: [
             {
-              label: 'Home',
-              link: '/',
-            },
-            {
               label: 'Applicazioni',
               link: '/applicazioni/',
             },
