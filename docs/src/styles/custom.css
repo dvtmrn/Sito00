@@ -111,11 +111,11 @@
 }
 
 /* Mostra le sottovoci delle sezioni della sidebar solo al passaggio del mouse */
-#starlight__sidebar li.container.sidebar.entry > *:not(.entry-title) {
+#starlight__sidebar li.container-sidebar-entry > .container-group-link {
   display: none !important;
 }
 
-#starlight__sidebar li.container.sidebar.entry:hover > *:not(.entry-title),
-#starlight__sidebar li.container.sidebar.entry:focus-within > *:not(.entry-title) {
+#starlight__sidebar li.container-sidebar-entry:hover > .container-group-link,
+#starlight__sidebar li.container-sidebar-entry:focus-within > .container-group-link {
   display: block !important;
 }
