@@ -100,12 +100,7 @@ export default defineConfig({
               attrs: { target: '_blank', rel: 'noopener' },
             },
           ],
-        },
-
-        {
-          label: 'Barra_1',
-          items: ['utility', 'customization', 'markdown-actions'],
-        },          
+        },      
       ],
       title: 'DVTMRN',
       locales: {
