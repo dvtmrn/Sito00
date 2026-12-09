@@ -47,8 +47,8 @@ export default defineConfig({
               label: 'TrueNAS Scale',
               link: 'https://true.dvtmrn.com',
               attrs: { target: '_blank', rel: 'noopener' },
-            },       
-      ],
+            },
+          ],
         },
         {
           label: 'Nginx Proxy Manager',
@@ -90,21 +90,21 @@ export default defineConfig({
             },
           ],
         },
-      {
+        {
           label: 'Terminale SSH',
           items: [
             {
-              label: 'TruesNas',
-              link: 'ssht.dvtmrn.com',
+              label: 'TrueNAS',
+              link: 'https://ssht.dvtmrn.com',
               attrs: { target: '_blank', rel: 'noopener' },
             },
             {
               label: 'Raspberry',
-              link: 'sshr.dvtmrn.com',
+              link: 'https://sshr.dvtmrn.com',
               attrs: { target: '_blank', rel: 'noopener' },
             },
           ],
-        },      
+        },
       ],
       title: 'DVTMRN',
       locales: {
