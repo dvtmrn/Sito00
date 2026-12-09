@@ -43,11 +43,7 @@ export default defineConfig({
               label: 'TrueNAS Scale',
               link: 'https://true.dvtmrn.com',
               attrs: { target: '_blank', rel: 'noopener' },
-            },
-        {
-          label: 'Barra_1',
-          items: ['utility', 'customization', 'markdown-actions'],
-        },            
+            },       
       ],
         },
         {
@@ -70,6 +66,10 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: 'Barra_1',
+          items: ['utility', 'customization', 'markdown-actions'],
+        },          
       ],
       title: 'DVTMRN',
       locales: {
