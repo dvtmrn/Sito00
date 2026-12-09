@@ -86,6 +86,22 @@ export default defineConfig({
             },
           ],
         },
+      {
+          label: 'Terminale SSH',
+          items: [
+            {
+              label: 'TruesNas',
+              link: 'ssht.dvtmrn.com',
+              attrs: { target: '_blank', rel: 'noopener' },
+            },
+            {
+              label: 'Raspberry',
+              link: 'sshr.dvtmrn.com',
+              attrs: { target: '_blank', rel: 'noopener' },
+            },
+          ],
+        },
+
         {
           label: 'Barra_1',
           items: ['utility', 'customization', 'markdown-actions'],
