@@ -1,10 +1,26 @@
 ---
 title: Device
-description: Dispositivi della rete e del lab
+description:Dispositivo in Lan
 ---
 
-Seleziona un dispositivo per vedere le applicazioni disponibili:
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-- **[PC TrueNAS](/device/truenas/)** — Storage ZFS e servizi self-hosted
-- **[Raspberry Pi](/device/raspberry/)** — Nodo di rete e servizi leggeri
-- **[PC Win11](/device/win11/)** — Workstation Windows 11
+Clicca su una scheda per aprire l'elenco delle applicazioni disponibili sul dispositivo:
+
+<CardGrid>
+  <LinkCard
+    title="PC TrueNAS"
+    description="Storage ZFS, condivisioni e servizi self-hosted"
+    href="/device/truenas/"
+  />
+  <LinkCard
+    title="PC Win11"
+    description="Postazione Windows 11 e strumenti locali"
+    href="/device/win11/"
+  />
+  <LinkCard
+    title="Raspberry Pi"
+    description="Nodo di rete, DNS, monitoraggio e automazioni"
+    href="/device/raspberry/"
+  />
+</CardGrid>
