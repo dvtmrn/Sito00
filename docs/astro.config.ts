@@ -27,10 +27,6 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'Barra_1',
-          items: ['utility', 'customization', 'markdown-actions'],
-        },
-        {
           label: 'Tunnel Cloudflare',
           items: [
             {
@@ -48,7 +44,11 @@ export default defineConfig({
               link: 'https://true.dvtmrn.com',
               attrs: { target: '_blank', rel: 'noopener' },
             },
-          ],
+        {
+          label: 'Barra_1',
+          items: ['utility', 'customization', 'markdown-actions'],
+        },            
+      ],
         },
         {
           label: 'Nginx Proxy Manager',
