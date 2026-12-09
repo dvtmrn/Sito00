@@ -21,14 +21,14 @@ export default defineConfig({
               label: 'Applicazioni',
               link: '/applicazioni/',
             },
-            'getting-started',
+            'utility',
           ],
         }),
       ],
       sidebar: [
         {
           label: 'Barra_1',
-          items: ['getting-started', 'customization', 'markdown-actions'],
+          items: ['utility', 'customization', 'markdown-actions'],
         },
         {
           label: 'Tunnel Cloudflare',
