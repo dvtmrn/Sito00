@@ -67,6 +67,26 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Workers',
+          items: [
+            {
+              label: 'FileBrowser Quantum',
+              link: 'https://fbq.mdv0.workers.dev',
+              attrs: { target: '_blank', rel: 'noopener' },
+            },
+            {
+              label: 'SFTPGo',
+              link: 'https://sftpgo.mdv0.workers.dev',
+              attrs: { target: '_blank', rel: 'noopener' },
+            },
+            {
+              label: 'TrueNAS Scale',
+              link: 'https://true.mdv0.workers.dev',
+              attrs: { target: '_blank', rel: 'noopener' },
+            },
+          ],
+        },
+        {
           label: 'Barra_1',
           items: ['utility', 'customization', 'markdown-actions'],
         },          
