@@ -102,14 +102,9 @@
 .app-col.col-ssh    { border-top: 4px solid #6366f1; }
 
 /* Titoli delle sezioni nella sidebar */
-aside nav summary,
-aside nav .group-label,
-aside nav .group-label *,
-[data-sidebar] summary,
-[data-sidebar] .group-label,
-[data-sidebar] .group-label * {
+#starlight__sidebar .entry-title,
+#starlight__sidebar .entry-title * {
   font-weight: 700 !important;
-  font-size: 1rem !important;
-  opacity: 1 !important;
+  font-size: 1.05rem !important;
   color: var(--sl-color-text, currentColor) !important;
 }
