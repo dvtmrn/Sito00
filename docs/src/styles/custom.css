@@ -35,6 +35,14 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   display: flex;
   flex-direction: column;
+  
+/* Titoli delle sezioni nella sidebar */
+.sidebar-content details > summary .large,
+.sidebar-content .top-level > li > details > summary span,
+.sidebar-content .top-level > li > .group-label .large {
+  font-weight: 700 !important;
+  font-size: 1rem !important; /* Aumenta o riduci es. 1.05rem / 1.1rem a piacere */
+  color: var(--sl-color-white) !important; /* Li rende ben contrastati invece che grigio chi
 }
 
 .app-col:hover {
