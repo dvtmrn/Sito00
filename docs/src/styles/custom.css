@@ -107,4 +107,15 @@
   font-weight: 700 !important;
   font-size: 1.05rem !important;
   color: var(--sl-color-text, currentColor) !important;
+  cursor: pointer;
+}
+
+/* Mostra le sottovoci delle sezioni della sidebar solo al passaggio del mouse */
+#starlight__sidebar li.container.sidebar.entry > *:not(.entry-title) {
+  display: none !important;
+}
+
+#starlight__sidebar li.container.sidebar.entry:hover > *:not(.entry-title),
+#starlight__sidebar li.container.sidebar.entry:focus-within > *:not(.entry-title) {
+  display: block !important;
 }
