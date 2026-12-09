@@ -1,33 +1,31 @@
 ---
 title: PC TrueNAS
-description: Applicazioni raggiungibili su PC TrueNAS
+description: Scegli il canale di accesso per raggiungere le app su PC TrueNAS
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Seleziona un'applicazione per aprirla:
+Seleziona un canale per visualizzare le applicazioni raggiungibili su PC TrueNAS:
 
 <CardGrid>
   <LinkCard
     title="Tunnel"
-    description="Gestione pool ZFS, dataset e servizi"
-    href="https://true.dvtmrn.com"
-    href="https://sftpgo.dvtmrn.com"
-    target="_blank"
-    rel="noopener noreferrer"
+    description="Accesso tramite Tunnel Cloudflare (*.dvtmrn.com)"
+    href="/device/truenas/tunnel/"
   />
   <LinkCard
-    title="FileBrowser Quantum"
-    description="Accesso rapido ai file da browser"
-    href="https://fbq.dvtmrn.com"
-    target="_blank"
-    rel="noopener noreferrer"
+    title="NPM"
+    description="Accesso tramite Nginx Proxy Manager (*.mdv0.duckdns.org)"
+    href="/device/truenas/npm/"
   />
   <LinkCard
-    title="SFTPGo"
-    description="Gestione e trasferimento file SFTP/Web"
-    href="https://sftpgo.dvtmrn.com"
-    target="_blank"
-    rel="noopener noreferrer"
+    title="Workers"
+    description="Accesso tramite Cloudflare Workers (*.mdv0.workers.dev)"
+    href="/device/truenas/workers/"
+  />
+  <LinkCard
+    title="Terminale SSH"
+    description="Accesso terminale remoto su TrueNAS"
+    href="/device/truenas/ssh/"
   />
 </CardGrid>
