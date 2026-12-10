@@ -1,50 +1,161 @@
-/* Colore uniforme grigetto chiaro per tutte le .sl-link-card del sito */
-.sl-link-card {
-  background-color: #f3f4f6 !important;
-  border-color: #e5e7eb !important;
+/* Allarga l'area centrale e riduce i margini laterali di Starlight */
+:root {
+  --sl-content-width: 100% !important;
 }
 
-.sl-link-card:hover {
-  background-color: #e5e7eb !important;
-  border-color: #d1d5db !important;
+.main-pane > main > .sl-container {
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 1.5rem;
 }
 
-/* Colori personalizzati SOLO per le schede dentro .device-cards (pagina Device) */
+/* Griglia a 2 colonne su desktop/tablet, 1 colonna su mobile */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 680px) {
+  .apps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Singola card */
+.app-col {
+  background: var(--sl-color-bg-nav, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--sl-color-gray-5, #d1d5db) 65%, transparent);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-col:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--sl-color-accent, #3b82f6);
+}
+
+/* Titolo e sottotitolo della card */
+.app-col h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-col > p {
+  margin: 0 0 1rem 0;
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-3, #6b7280);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--sl-color-gray-5, #e5e7eb) 60%, transparent);
+}
+
+/* Elenco link interni */
+.app-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.app-col li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.app-col li a:hover {
+  background-color: color-mix(in srgb, var(--sl-color-accent, #3b82f6) 12%, transparent);
+  transform: translateX(3px);
+}
+
+.app-col li a img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Barre colorate in alto per distinguere le sezioni */
+.app-col.col-tunnel { border-top: 4px solid #f59e0b; }
+.app-col.col-npm    { border-top: 4px solid #10b981; }
+.app-col.col-worker { border-top: 4px solid #f97316; }
+.app-col.col-ssh    { border-top: 4px solid #6366f1; }
+
+/* Colori personalizzati per le schede nella pagina Device */
 /* 1. TrueNAS XPS8550 Dell: celeste / blu chiaro */
-.device-cards .sl-link-card:nth-child(1),
-.device-cards .card-grid > :nth-child(1) .sl-link-card {
+.card-grid .sl-link-card:nth-child(1),
+.card-grid > :nth-child(1) .sl-link-card {
   background-color: #e0f2fe !important;
   border-color: #7dd3fc !important;
 }
 
-.device-cards .sl-link-card:nth-child(1):hover,
-.device-cards .card-grid > :nth-child(1) .sl-link-card:hover {
+.card-grid .sl-link-card:nth-child(1):hover,
+.card-grid > :nth-child(1) .sl-link-card:hover {
   background-color: #bae6fd !important;
   border-color: #38bdf8 !important;
 }
 
 /* 2. Raspberry Pi 3B: rosso molto chiaro */
-.device-cards .sl-link-card:nth-child(2),
-.device-cards .card-grid > :nth-child(2) .sl-link-card {
+.card-grid .sl-link-card:nth-child(2),
+.card-grid > :nth-child(2) .sl-link-card {
   background-color: #fef2f2 !important;
   border-color: #fecaca !important;
 }
 
-.device-cards .sl-link-card:nth-child(2):hover,
-.device-cards .card-grid > :nth-child(2) .sl-link-card:hover {
+.card-grid .sl-link-card:nth-child(2):hover,
+.card-grid > :nth-child(2) .sl-link-card:hover {
   background-color: #fee2e2 !important;
   border-color: #f87171 !important;
 }
 
 /* 3. PDL8778 Z440 Hp: verdino chiaro / acqua */
-.device-cards .sl-link-card:nth-child(3),
-.device-cards .card-grid > :nth-child(3) .sl-link-card {
+.card-grid .sl-link-card:nth-child(3),
+.card-grid > :nth-child(3) .sl-link-card {
   background-color: #ecfdf5 !important;
   border-color: #a7f3d0 !important;
 }
 
-.device-cards .sl-link-card:nth-child(3):hover,
-.device-cards .card-grid > :nth-child(3) .sl-link-card:hover {
+.card-grid .sl-link-card:nth-child(3):hover,
+.card-grid > :nth-child(3) .sl-link-card:hover {
   background-color: #d1fae5 !important;
   border-color: #34d399 !important;
+}
+
+/* Titoli delle sezioni nella sidebar */
+#starlight__sidebar .entry-title,
+#starlight__sidebar .entry-title * {
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  color: var(--sl-color-text, currentColor) !important;
+  cursor: pointer;
+}
+
+/* Mostra le sottovoci delle sezioni della sidebar solo al passaggio del mouse */
+#starlight__sidebar li.container-sidebar-entry > .container-group-link {
+  display: none !important;
+}
+
+#starlight__sidebar li.container-sidebar-entry:hover > .container-group-link,
+#starlight__sidebar li.container-sidebar-entry:focus-within > .container-group-link {
+  display: block !important;
 }
