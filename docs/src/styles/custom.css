@@ -101,42 +101,50 @@
 .app-col.col-worker { border-top: 4px solid #f97316; }
 .app-col.col-ssh    { border-top: 4px solid #6366f1; }
 
-/* Colori personalizzati per le schede nella pagina Device */
-/* 1. TrueNAS XPS8550 Dell: celeste / blu chiaro */
-.card-grid .sl-link-card:nth-child(1),
-.card-grid > :nth-child(1) .sl-link-card {
+/* Colore uniforme grigetto chiaro per tutte le .sl-link-card (come Terminale SSH) */
+.sl-link-card {
+  background-color: #f3f4f6 !important;
+  border-color: #e5e7eb !important;
+}
+
+.sl-link-card:hover {
+  background-color: #e5e7eb !important;
+  border-color: #d1d5db !important;
+}
+
+/* Colori personalizzati solo quando la pagina ha esattamente 3 card (indice Device) */
+.card-grid:has(> :nth-child(3):last-child) .sl-link-card:nth-child(1),
+.card-grid:has(> :nth-child(3):last-child) > :nth-child(1) .sl-link-card {
   background-color: #e0f2fe !important;
   border-color: #7dd3fc !important;
 }
 
-.card-grid .sl-link-card:nth-child(1):hover,
-.card-grid > :nth-child(1) .sl-link-card:hover {
+.card-grid:has(> :nth-child(3):last-child) .sl-link-card:nth-child(1):hover,
+.card-grid:has(> :nth-child(3):last-child) > :nth-child(1) .sl-link-card:hover {
   background-color: #bae6fd !important;
   border-color: #38bdf8 !important;
 }
 
-/* 2. Raspberry Pi 3B: rosso molto chiaro */
-.card-grid .sl-link-card:nth-child(2),
-.card-grid > :nth-child(2) .sl-link-card {
+.card-grid:has(> :nth-child(3):last-child) .sl-link-card:nth-child(2),
+.card-grid:has(> :nth-child(3):last-child) > :nth-child(2) .sl-link-card {
   background-color: #fef2f2 !important;
   border-color: #fecaca !important;
 }
 
-.card-grid .sl-link-card:nth-child(2):hover,
-.card-grid > :nth-child(2) .sl-link-card:hover {
+.card-grid:has(> :nth-child(3):last-child) .sl-link-card:nth-child(2):hover,
+.card-grid:has(> :nth-child(3):last-child) > :nth-child(2) .sl-link-card:hover {
   background-color: #fee2e2 !important;
   border-color: #f87171 !important;
 }
 
-/* 3. PDL8778 Z440 Hp: verdino chiaro / acqua */
-.card-grid .sl-link-card:nth-child(3),
-.card-grid > :nth-child(3) .sl-link-card {
+.card-grid:has(> :nth-child(3):last-child) .sl-link-card:nth-child(3),
+.card-grid:has(> :nth-child(3):last-child) > :nth-child(3) .sl-link-card {
   background-color: #ecfdf5 !important;
   border-color: #a7f3d0 !important;
 }
 
-.card-grid .sl-link-card:nth-child(3):hover,
-.card-grid > :nth-child(3) .sl-link-card:hover {
+.card-grid:has(> :nth-child(3):last-child) .sl-link-card:nth-child(3):hover,
+.card-grid:has(> :nth-child(3):last-child) > :nth-child(3) .sl-link-card:hover {
   background-color: #d1fae5 !important;
   border-color: #34d399 !important;
 }
