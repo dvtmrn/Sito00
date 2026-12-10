@@ -9,7 +9,7 @@
   padding-inline: 1.5rem;
 }
 
-/* Griglia a 2 colonne su desktop/tablet, 1 colonna su mobile */
+/* Griglia a 2 colonne su desktop/tablet, 1 colonna su mobile (pagina Applicazioni) */
 .apps-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -25,7 +25,7 @@
   }
 }
 
-/* Singola card */
+/* Singola card (usata da Applicazioni e Locale) */
 .app-col {
   background: var(--sl-color-bg-nav, #ffffff);
   border: 1px solid color-mix(in srgb, var(--sl-color-gray-5, #d1d5db) 65%, transparent);
@@ -95,13 +95,52 @@
   object-fit: contain;
 }
 
-/* Barre colorate in alto per distinguere le sezioni */
+/* Barre colorate in alto per distinguere le sezioni di Applicazioni */
 .app-col.col-tunnel { border-top: 4px solid #f59e0b; }
 .app-col.col-npm    { border-top: 4px solid #10b981; }
 .app-col.col-worker { border-top: 4px solid #f97316; }
 .app-col.col-ssh    { border-top: 4px solid #6366f1; }
 
-/* Grigetto chiaro uniforme per tutte le schede link card */
+/* Solo pagina Locale: griglia a 3 colonne affiancate (NAS, APP, GESTIONE RETE) */
+.locale-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1.25rem !important;
+  width: 100%;
+  margin-top: 1.5rem;
+  align-items: stretch;
+}
+
+.locale-grid > * {
+  margin-top: 0 !important;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .locale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .locale-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Niente sottolineatura sui link dentro la pagina Locale */
+.locale-grid a,
+.locale-grid a:hover,
+.locale-grid a:visited {
+  text-decoration: none !important;
+}
+
+/* Barre colorate in alto per le 3 colonne di Locale */
+.locale-grid .col-nas  { border-top: 4px solid #3b82f6; }
+.locale-grid .col-app  { border-top: 4px solid #10b981; }
+.locale-grid .col-rete { border-top: 4px solid #f59e0b; }
+
+/* Grigetto chiaro uniforme per tutte le schede .sl-link-card del sito */
 .sl-link-card {
   background-color: #f3f4f6 !important;
   border-color: #e5e7eb !important;
@@ -112,46 +151,42 @@
   border-color: #d1d5db !important;
 }
 
-/* Colori personalizzati per le 3 card della pagina indice Device */
-/* Se usi <div class="device-cards"> attorno alla griglia, si applicano qui */
+/* Colori pastello SOLO per le schede della pagina indice Device (contenitore .device-cards) */
+/* 1. TrueNAS XPS8550 Dell: celeste / blu chiaro */
 .device-cards .sl-link-card:nth-child(1),
-.device-cards .card-grid > :nth-child(1) .sl-link-card,
-.device-cards > :nth-child(1).sl-link-card {
+.device-cards .card-grid > :nth-child(1) .sl-link-card {
   background-color: #e0f2fe !important;
   border-color: #7dd3fc !important;
 }
 
 .device-cards .sl-link-card:nth-child(1):hover,
-.device-cards .card-grid > :nth-child(1) .sl-link-card:hover,
-.device-cards > :nth-child(1).sl-link-card:hover {
+.device-cards .card-grid > :nth-child(1) .sl-link-card:hover {
   background-color: #bae6fd !important;
   border-color: #38bdf8 !important;
 }
 
+/* 2. Raspberry Pi 3B: rosso molto chiaro */
 .device-cards .sl-link-card:nth-child(2),
-.device-cards .card-grid > :nth-child(2) .sl-link-card,
-.device-cards > :nth-child(2).sl-link-card {
+.device-cards .card-grid > :nth-child(2) .sl-link-card {
   background-color: #fef2f2 !important;
   border-color: #fecaca !important;
 }
 
 .device-cards .sl-link-card:nth-child(2):hover,
-.device-cards .card-grid > :nth-child(2) .sl-link-card:hover,
-.device-cards > :nth-child(2).sl-link-card:hover {
+.device-cards .card-grid > :nth-child(2) .sl-link-card:hover {
   background-color: #fee2e2 !important;
   border-color: #f87171 !important;
 }
 
+/* 3. PDL8778 Z440 Hp: verdino chiaro / acqua */
 .device-cards .sl-link-card:nth-child(3),
-.device-cards .card-grid > :nth-child(3) .sl-link-card,
-.device-cards > :nth-child(3).sl-link-card {
+.device-cards .card-grid > :nth-child(3) .sl-link-card {
   background-color: #ecfdf5 !important;
   border-color: #a7f3d0 !important;
 }
 
 .device-cards .sl-link-card:nth-child(3):hover,
-.device-cards .card-grid > :nth-child(3) .sl-link-card:hover,
-.device-cards > :nth-child(3).sl-link-card:hover {
+.device-cards .card-grid > :nth-child(3) .sl-link-card:hover {
   background-color: #d1fae5 !important;
   border-color: #34d399 !important;
 }
