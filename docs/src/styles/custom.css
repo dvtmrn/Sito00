@@ -1,4 +1,4 @@
-/* Colore uniforme grigetto chiaro per tutte le .sl-link-card */
+/* Colore uniforme grigetto chiaro per tutte le .sl-link-card del sito */
 .sl-link-card {
   background-color: #f3f4f6 !important;
   border-color: #e5e7eb !important;
@@ -9,39 +9,42 @@
   border-color: #d1d5db !important;
 }
 
-/* Colori personalizzati solo nella pagina indice Device (dove c'è h1 Device) */
-main:has(h1):has(.card-grid) .card-grid .sl-link-card:nth-child(1),
-main:has(h1):has(.card-grid) .card-grid > :nth-child(1) .sl-link-card {
+/* Colori personalizzati SOLO per le schede dentro .device-cards (pagina Device) */
+/* 1. TrueNAS XPS8550 Dell: celeste / blu chiaro */
+.device-cards .sl-link-card:nth-child(1),
+.device-cards .card-grid > :nth-child(1) .sl-link-card {
   background-color: #e0f2fe !important;
   border-color: #7dd3fc !important;
 }
 
-main:has(h1):has(.card-grid) .card-grid .sl-link-card:nth-child(1):hover,
-main:has(h1):has(.card-grid) .card-grid > :nth-child(1) .sl-link-card:hover {
+.device-cards .sl-link-card:nth-child(1):hover,
+.device-cards .card-grid > :nth-child(1) .sl-link-card:hover {
   background-color: #bae6fd !important;
   border-color: #38bdf8 !important;
 }
 
-main:has(h1):has(.card-grid) .card-grid .sl-link-card:nth-child(2),
-main:has(h1):has(.card-grid) .card-grid > :nth-child(2) .sl-link-card {
+/* 2. Raspberry Pi 3B: rosso molto chiaro */
+.device-cards .sl-link-card:nth-child(2),
+.device-cards .card-grid > :nth-child(2) .sl-link-card {
   background-color: #fef2f2 !important;
   border-color: #fecaca !important;
 }
 
-main:has(h1):has(.card-grid) .card-grid .sl-link-card:nth-child(2):hover,
-main:has(h1):has(.card-grid) .card-grid > :nth-child(2) .sl-link-card:hover {
+.device-cards .sl-link-card:nth-child(2):hover,
+.device-cards .card-grid > :nth-child(2) .sl-link-card:hover {
   background-color: #fee2e2 !important;
   border-color: #f87171 !important;
 }
 
-main:has(h1):has(.card-grid) .card-grid .sl-link-card:nth-child(3),
-main:has(h1):has(.card-grid) .card-grid > :nth-child(3) .sl-link-card {
+/* 3. PDL8778 Z440 Hp: verdino chiaro / acqua */
+.device-cards .sl-link-card:nth-child(3),
+.device-cards .card-grid > :nth-child(3) .sl-link-card {
   background-color: #ecfdf5 !important;
   border-color: #a7f3d0 !important;
 }
 
-main:has(h1):has(.card-grid) .card-grid .sl-link-card:nth-child(3):hover,
-main:has(h1):has(.card-grid) .card-grid > :nth-child(3) .sl-link-card:hover {
+.device-cards .sl-link-card:nth-child(3):hover,
+.device-cards .card-grid > :nth-child(3) .sl-link-card:hover {
   background-color: #d1fae5 !important;
   border-color: #34d399 !important;
 }
