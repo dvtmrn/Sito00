@@ -4,29 +4,44 @@ description: Accesso diretto ai servizi tramite IP e porta (raggiungibili solo d
 tableOfContents: false
 ---
 
-<div class="locale-list">
+> Questi indirizzi funzionano solo quando sei connesso alla rete locale (o in VPN sulla LAN).
 
-> NAS
-* [🧊 TrueNAS Web UI](http://192.168.1.7:180)
-* [🗃️ WD My Cloud](http://192.168.1.3)
-> APP
-* [📠 Ntfy Chat](http://192.168.1.26:8085)
-* [🗂️ SGTPgo](http://192.168.1.7:30112)
-* [🗃️ FileBrowser Quantum](http://192.168.1.7:30334)     
-* [🗃️ FileBrowser](http://192.168.1.26:8081)
-* [📌 PairDrop](http://192.168.1.26:3000)
-* [🐴 Amule](http://192.168.1.7:4711)
-* [🔎 qBitttorent](http://192.168.1.7:30024)
+<div class="locale-grid">
+  <div class="app-col col-nas">
+    <h2>NAS</h2>
+    <p>Storage e file server</p>
+    <ul>
+      <li><a href="http://192.168.1.7:180" target="_blank" rel="noopener noreferrer">🧊 TrueNAS Web UI</a></li>
+      <li><a href="http://192.168.1.3" target="_blank" rel="noopener noreferrer">🗃️ WD My Cloud</a></li>
+    </ul>
+  </div>
 
-> GESTIONE RETE
-* [📠 Modem ZTE H388x](http://192.168.1.1)
-* [🎯 Nginx Proxy Manager](http://192.168.1.7:30020)
-* [🍅 Pi-Hole](http://192.168.1.26:8053/admin)
-* [🔒 Authentik](http://192.168.1.7:30140)
-* [🚨 Glances](http://192.168.1.26:30099)
-* [🛠️ Porteiner TrueNas](https://192.168.1.7:31015)
-* [🔧 Porteiner Raspberry](http://192.168.1.26:9000)
-* [🔨 Dockge Raspberry](http://192.168.1.26:5001)
+  <div class="app-col col-app">
+    <h2>APP</h2>
+    <p>Servizi e applicazioni self-hosted</p>
+    <ul>
+      <li><a href="http://192.168.1.26:8085" target="_blank" rel="noopener noreferrer">📠 Ntfy Chat</a></li>
+      <li><a href="http://192.168.1.7:30112" target="_blank" rel="noopener noreferrer">🗂️ SFTPGo</a></li>
+      <li><a href="http://192.168.1.7:30334" target="_blank" rel="noopener noreferrer">🗃️ FileBrowser Quantum</a></li>
+      <li><a href="http://192.168.1.26:8081" target="_blank" rel="noopener noreferrer">🗃️ FileBrowser</a></li>
+      <li><a href="http://192.168.1.26:3000" target="_blank" rel="noopener noreferrer">📌 PairDrop</a></li>
+      <li><a href="http://192.168.1.7:4711" target="_blank" rel="noopener noreferrer">🐴 Amule</a></li>
+      <li><a href="http://192.168.1.7:30024" target="_blank" rel="noopener noreferrer">🔎 qBittorrent</a></li>
+    </ul>
+  </div>
 
+  <div class="app-col col-rete">
+    <h2>GESTIONE RETE</h2>
+    <p>Router, proxy, DNS e container</p>
+    <ul>
+      <li><a href="http://192.168.1.1" target="_blank" rel="noopener noreferrer">📟 Modem ZTE H388x</a></li>
+      <li><a href="http://192.168.1.26:81" target="_blank" rel="noopener noreferrer">🎯 Nginx Proxy Manager</a></li>
+      <li><a href="http://192.168.1.26:80/admin" target="_blank" rel="noopener noreferrer">🍅 Pi-Hole</a></li>
+      <li><a href="http://192.168.1.7:9000" target="_blank" rel="noopener noreferrer">🔐 Authentik</a></li>
+      <li><a href="http://192.168.1.26:61208" target="_blank" rel="noopener noreferrer">🚨 Glances</a></li>
+      <li><a href="http://192.168.1.7:9000" target="_blank" rel="noopener noreferrer">🛠️ Portainer TrueNas</a></li>
+      <li><a href="http://192.168.1.26:9000" target="_blank" rel="noopener noreferrer">🔧 Portainer Raspberry</a></li>
+      <li><a href="http://192.168.1.26:5001" target="_blank" rel="noopener noreferrer">🔨 Dockge Raspberry</a></li>
+    </ul>
+  </div>
 </div>
-
