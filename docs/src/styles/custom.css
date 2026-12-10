@@ -116,6 +116,10 @@
   min-width: 0;
 }
 
+.locale-grid .app-col {
+  padding: 1rem;
+}
+
 @media (max-width: 960px) {
   .locale-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -128,11 +132,45 @@
   }
 }
 
-/* Niente sottolineatura sui link dentro la pagina Locale */
-.locale-grid a,
-.locale-grid a:hover,
-.locale-grid a:visited {
+/* Allinea icona e testo sulla stessa riga e rimuove la sottolineatura solo in Locale */
+.locale-grid ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+
+.locale-grid li {
+  margin-bottom: 0.35rem;
+}
+
+.locale-grid li a,
+.locale-grid li > p,
+.locale-grid li > p > a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
   text-decoration: none !important;
+  vertical-align: middle;
+}
+
+.locale-grid li a:hover,
+.locale-grid li a:visited {
+  text-decoration: none !important;
+}
+
+.locale-grid li p {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.locale-grid li img {
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  display: inline-block !important;
 }
 
 /* Barre colorate in alto per le 3 colonne di Locale */
