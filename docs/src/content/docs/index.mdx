@@ -24,4 +24,41 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
   />
 </CardGrid>
 
+## Wake-on-LAN
+
+<button id="btn-wake-truenas" type="button">Accendi TrueNAS</button>
+<p id="wol-status"></p>
+
+<script>
+  const btn = document.getElementById("btn-wake-truenas");
+  const statusEl = document.getElementById("wol-status");
+
+  btn?.addEventListener("click", async () => {
+    btn.disabled = true;
+    if (statusEl) statusEl.textContent = "Invio comando di avvio...";
+
+    try {
+      const res = await fetch("https://wol-true.mdv0.workers.dev", {
+        method: "POST",
+        headers: {
+          "X-Wol-Secret": "AC2pNm8KZEAFTLohRF53f0msmJ4nab0i"
+        }
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (statusEl) {
+        if (res.ok) {
+          statusEl.textContent = "Magic packet inviato: TrueNAS in avvio.";
+        } else {
+          statusEl.textContent = `Errore (${res.status}): ${data.message || "richiesta rifiutata"}`;
+        }
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "Errore di rete durante la chiamata.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+
 SERVIZI ECC...
