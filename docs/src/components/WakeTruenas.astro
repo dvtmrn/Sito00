@@ -16,12 +16,16 @@
     if (statusEl) statusEl.textContent = "Invio comando di avvio...";
 
     try {
-      const res = await fetch("https://wol-true.mdv0.workers.dev", {
-        method: "POST",
-        headers: {
-          "X-Wol-Secret": "AC2pNm8KZEAFTLohRF53f0msmJ4nab0i"
-        }
+      const res = await fetch("/api/wake", {
+        method: "POST"
       });
+
+      if (res.redirected) {
+        if (statusEl) {
+          statusEl.textContent = "Sessione scaduta: ricarica la pagina per autenticarti.";
+        }
+        return;
+      }
 
       const data = await res.json().catch(() => ({}));
       if (statusEl) {
