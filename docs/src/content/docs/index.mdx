@@ -2,9 +2,10 @@
 title: Device
 description: Home Lab
 ---
-DISPOSITIVI IN RETE
-
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import WakeTruenas from '../../components/WakeTruenas.astro';
+
+DISPOSITIVI IN RETE
 
 <CardGrid>
   <LinkCard
@@ -23,5 +24,9 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
     href="/device/pdl8778/"
   />
 </CardGrid>
+
+## Wake-on-LAN
+
+<WakeTruenas />
 
 SERVIZI ECC...
