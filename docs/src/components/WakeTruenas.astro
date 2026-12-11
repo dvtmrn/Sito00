@@ -1,46 +1,94 @@
----
----
 <div class="wol-box">
-  <button id="btn-wake-truenas" type="button">Accendi TrueNAS</button>
-  <p id="wol-status" role="status"></p>
+  <div class="wol-actions">
+    <button id="wake-truenas-btn" type="button">Accendi TrueNAS</button>
+    <button id="status-truenas-btn" type="button">Verifica stato</button>
+  </div>
+  <p id="status-truenas-msg" aria-live="polite">Stato: controllo in corso...</p>
+  <p id="wake-truenas-msg" aria-live="polite"></p>
 </div>
 
 <script>
-  const btn = document.getElementById("btn-wake-truenas");
-  const statusEl = document.getElementById("wol-status");
+  const wakeBtn = document.getElementById("wake-truenas-btn");
+  const statusBtn = document.getElementById("status-truenas-btn");
+  const statusMsg = document.getElementById("status-truenas-msg");
+  const wakeMsg = document.getElementById("wake-truenas-msg");
 
-  btn?.addEventListener("click", async () => {
-    if (btn instanceof HTMLButtonElement) {
-      btn.disabled = true;
-    }
-    if (statusEl) statusEl.textContent = "Invio comando di avvio...";
+  async function checkStatus() {
+    if (!statusBtn || !statusMsg) return;
+    statusBtn.disabled = true;
+    statusMsg.textContent = "Stato: verifica in corso...";
 
     try {
-      const res = await fetch("/api/wake", {
-        method: "POST"
+      const resp = await fetch("/api/status", {
+        method: "GET",
+        headers: { Accept: "application/json" },
       });
+      const data = await resp.json();
 
-      if (res.redirected) {
-        if (statusEl) {
-          statusEl.textContent = "Sessione scaduta: ricarica la pagina per autenticarti.";
-        }
-        return;
-      }
-
-      const data = await res.json().catch(() => ({}));
-      if (statusEl) {
-        if (res.ok) {
-          statusEl.textContent = "Magic packet inviato: TrueNAS in avvio.";
-        } else {
-          statusEl.textContent = `Errore (${res.status}): ${data.message || "richiesta rifiutata"}`;
-        }
+      if (data.online) {
+        statusMsg.textContent = "Stato: 🟢 TrueNAS ONLINE (true.dvtmrn.com raggiungibile)";
+      } else {
+        statusMsg.textContent = "Stato: 🔴 TrueNAS OFFLINE (o ancora in fase di avvio)";
       }
     } catch {
-      if (statusEl) statusEl.textContent = "Errore di rete durante la chiamata.";
+      statusMsg.textContent = "Stato: ⚠️ Impossibile verificare lo stato";
     } finally {
-      if (btn instanceof HTMLButtonElement) {
-        btn.disabled = false;
+      statusBtn.disabled = false;
+    }
+  }
+
+  wakeBtn?.addEventListener("click", async () => {
+    if (!wakeBtn || !wakeMsg) return;
+    wakeBtn.disabled = true;
+    wakeMsg.textContent = "Invio Magic Packet in corso...";
+
+    try {
+      const resp = await fetch("/api/wake", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+      });
+      const data = await resp.json().catch(() => ({}));
+
+      if (resp.ok && data.ok !== false) {
+        wakeMsg.textContent = data.message || "Magic packet inviato: TrueNAS in avvio.";
+      } else {
+        wakeMsg.textContent = `Errore (${resp.status}): ${data.message || "richiesta rifiutata"}`;
       }
+    } catch {
+      wakeMsg.textContent = "Errore di rete durante l'invio del comando.";
+    } finally {
+      wakeBtn.disabled = false;
     }
   });
+
+  statusBtn?.addEventListener("click", checkStatus);
+  checkStatus();
 </script>
+
+<style>
+  .wol-box {
+    margin: 1rem 0;
+  }
+  .wol-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .wol-actions button {
+    padding: 0.55rem 1rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  .wol-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  #status-truenas-msg {
+    margin-top: 0.65rem;
+    font-weight: 600;
+  }
+  #wake-truenas-msg {
+    margin-top: 0.35rem;
+  }
+</style>
