@@ -25,38 +25,3 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 </CardGrid>
 
 SERVIZI ECC...
-
-<div style="margin-top: 0.75rem;">
-  <button
-    id="wol-truenas-btn"
-    type="button"
-    style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.1rem; background-color: var(--sl-color-accent); color: var(--sl-color-white); border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer;"
-  >
-    ⚡ Accendi TrueNAS
-  </button>
-  <span id="wol-truenas-status" style="margin-left: 0.75rem; font-size: 0.9rem;"></span>
-</div>
-
-<script is:inline>
-  const btn = document.getElementById('wol-truenas-btn');
-  const statusEl = document.getElementById('wol-truenas-status');
-
-  btn?.addEventListener('click', async () => {
-    btn.disabled = true;
-    statusEl.textContent = 'Invio comando...';
-
-    try {
-      const res = await fetch('https://wol-true.mdv0.workers.dev/', {
-        method: 'POST',
-      });
-      const text = await res.text();
-      statusEl.textContent = res.ok
-        ? `✅ ${text || 'Comando inviato'}`
-        : `❌ Errore ${res.status}: ${text}`;
-    } catch (err) {
-      statusEl.textContent = `❌ Errore di rete: ${err.message}`;
-    } finally {
-      btn.disabled = false;
-    }
-  });
-</script>
