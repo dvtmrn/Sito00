@@ -3,14 +3,12 @@ title: Raspberry Pi 3b
 description: Scegli il canale di accesso per raggiungere le app sul Raspberry
 ---
 
+import { LinkCard } from '@astrojs/starlight/components';
+
 Seleziona un canale per visualizzare le applicazioni raggiungibili su Raspberry:
 
-<CardGroup cols={2}>
-  <Card
-    title="Desktop Remoto via Browser"
-    icon="desktop"
-    href="https://dkr.dvtmrn.com/rpi3b"
-  >
-    Accesso grafico al Raspberry Pi 3B tramite Cloudflare
-  </Card>
-</CardGroup>
+<LinkCard
+  title="Desktop Remoto via Browser"
+  description="Accesso grafico al Raspberry Pi 3B tramite Cloudflare"
+  href="https://dkr.dvtmrn.com/rpi3b"
+/>
