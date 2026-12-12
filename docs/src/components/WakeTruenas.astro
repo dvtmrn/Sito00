@@ -6,10 +6,10 @@
     </button>
     <button id="status-truenas-btn" type="button">
       <img src="/images/aggiorna.png" alt="Aggiorna stato" class="btn-icon" />
-      <span>Aggiorna stato</span>
+      <span>Aggiorna</span>
     </button>
   </div>
-  <p id="status-truenas-msg" aria-live="polite">Stato: ⚪ Controllo in corso...</p>
+  <p id="status-truenas-msg" aria-live="polite">Stato: ⚪ Controllo...</p>
   <p id="wake-truenas-msg" aria-live="polite"></p>
 </div>
 
@@ -22,7 +22,7 @@
   async function checkStatus() {
     if (!statusBtn || !statusMsg) return;
     statusBtn.disabled = true;
-    statusMsg.textContent = "Stato: ⚪ Verifica in corso...";
+    statusMsg.textContent = "Stato: ⚪ Verifica...";
 
     try {
       const resp = await fetch("/api/status", {
@@ -37,7 +37,7 @@
         statusMsg.textContent = "Stato: 🔴 Offline";
       }
     } catch {
-      statusMsg.textContent = "Stato: 🔴 Offline (errore verifica)";
+      statusMsg.textContent = "Stato: 🔴 Offline";
     } finally {
       statusBtn.disabled = false;
     }
@@ -46,7 +46,7 @@
   wakeBtn?.addEventListener("click", async () => {
     if (!wakeBtn || !wakeMsg) return;
     wakeBtn.disabled = true;
-    wakeMsg.textContent = "Invio Magic Packet in corso...";
+    wakeMsg.textContent = "Invio Magic Packet...";
 
     try {
       const resp = await fetch("/api/wake", {
@@ -56,12 +56,12 @@
       const data = await resp.json().catch(() => ({}));
 
       if (resp.ok && data.ok !== false) {
-        wakeMsg.textContent = data.message || "Magic packet inviato: TrueNAS in avvio.";
+        wakeMsg.textContent = data.message || "Magic packet inviato.";
       } else {
         wakeMsg.textContent = `Errore (${resp.status}): ${data.message || "richiesta rifiutata"}`;
       }
     } catch {
-      wakeMsg.textContent = "Errore di rete durante l'invio del comando.";
+      wakeMsg.textContent = "Errore di rete.";
     } finally {
       wakeBtn.disabled = false;
     }
@@ -73,40 +73,40 @@
 
 <style>
   .wol-box {
-    margin: 0.4rem 0;
+    margin: 0.25rem 0;
   }
   .wol-actions {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.4rem;
     flex-wrap: wrap;
   }
   .wol-actions button {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.65rem;
-    font-size: 0.82rem;
-    line-height: 1.2;
+    gap: 0.28rem;
+    padding: 0.22rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.1;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: 4px;
   }
   .wol-actions button:disabled {
     opacity: 0.6;
     cursor: wait;
   }
   .btn-icon {
-    width: 15px;
-    height: 15px;
+    width: 12px;
+    height: 12px;
     object-fit: contain;
     flex-shrink: 0;
   }
   #status-truenas-msg {
-    margin-top: 0.5rem;
-    font-size: 0.88rem;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
     font-weight: 600;
   }
   #wake-truenas-msg {
-    margin-top: 0.25rem;
-    font-size: 0.82rem;
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
   }
 </style>
