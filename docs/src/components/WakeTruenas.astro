@@ -1,9 +1,15 @@
 <div class="wol-box">
   <div class="wol-actions">
-    <button id="wake-truenas-btn" type="button">Accendi TrueNAS</button>
-    <button id="status-truenas-btn" type="button">Verifica stato</button>
+    <button id="wake-truenas-btn" type="button">
+      <img src="/images/power.png" alt="Accendi" class="btn-icon" />
+      <span>Accendi TrueNAS</span>
+    </button>
+    <button id="status-truenas-btn" type="button">
+      <img src="/images/aggiorna.png" alt="Aggiorna stato" class="btn-icon" />
+      <span>Aggiorna stato</span>
+    </button>
   </div>
-  <p id="status-truenas-msg" aria-live="polite">Stato: controllo in corso...</p>
+  <p id="status-truenas-msg" aria-live="polite">Stato: ⚪ Controllo in corso...</p>
   <p id="wake-truenas-msg" aria-live="polite"></p>
 </div>
 
@@ -16,7 +22,7 @@
   async function checkStatus() {
     if (!statusBtn || !statusMsg) return;
     statusBtn.disabled = true;
-    statusMsg.textContent = "Stato: verifica in corso...";
+    statusMsg.textContent = "Stato: ⚪ Verifica in corso...";
 
     try {
       const resp = await fetch("/api/status", {
@@ -26,12 +32,12 @@
       const data = await resp.json();
 
       if (data.online) {
-        statusMsg.textContent = "Stato: 🟢 TrueNAS ONLINE (true.dvtmrn.com raggiungibile)";
+        statusMsg.textContent = "Stato: 🟢 Online";
       } else {
-        statusMsg.textContent = "Stato: 🔴 TrueNAS OFFLINE (o ancora in fase di avvio)";
+        statusMsg.textContent = "Stato: 🔴 Offline";
       }
     } catch {
-      statusMsg.textContent = "Stato: ⚠️ Impossibile verificare lo stato";
+      statusMsg.textContent = "Stato: 🔴 Offline (errore verifica)";
     } finally {
       statusBtn.disabled = false;
     }
@@ -67,7 +73,7 @@
 
 <style>
   .wol-box {
-    margin: 1rem 0;
+    margin: 0.5rem 0;
   }
   .wol-actions {
     display: flex;
@@ -75,6 +81,9 @@
     flex-wrap: wrap;
   }
   .wol-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.55rem 1rem;
     font-size: 0.95rem;
     cursor: pointer;
@@ -83,6 +92,12 @@
   .wol-actions button:disabled {
     opacity: 0.6;
     cursor: wait;
+  }
+  .btn-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
   #status-truenas-msg {
     margin-top: 0.65rem;
