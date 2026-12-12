@@ -7,9 +7,9 @@ export default defineConfig({
     starlight({
       customCss: ['./src/styles/custom.css'],
       logo: {
-        dark: './src/assets/logo-dark.svg',
-        light: './src/assets/logo-light.svg',
-        alt: 'Starlight Black',
+        dark: './src/assets/',
+        light: './src/assets/servers-at-home_black.png',
+        alt: 'servers-at-home_black.png',
       },
       editLink: {
         baseUrl: 'https://github.com/dvtmrn/Sito00/edit/main/docs/',
