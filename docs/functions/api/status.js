@@ -1,18 +1,40 @@
-export async function onRequestGet() {
+export async function onRequestGet(context) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+  const headers = {};
+  if (context.env.CF_ACCESS_CLIENT_ID && context.env.CF_ACCESS_CLIENT_SECRET) {
+    headers["CF-Access-Client-Id"] = context.env.CF_ACCESS_CLIENT_ID;
+    headers["CF-Access-Client-Secret"] = context.env.CF_ACCESS_CLIENT_SECRET;
+  }
 
   try {
     const resp = await fetch("https://true.dvtmrn.com", {
       method: "HEAD",
+      headers,
       redirect: "manual",
       signal: controller.signal,
     });
     clearTimeout(timeoutId);
 
-    // 200 (UI attiva), 302/401/403 (protetta da Access/Login) => il server risponde
-    // 502/503/521/522/523/524/530 => tunnel o origine non raggiungibili (server spento)
-    const isOnline = resp.status < 500;
+    // Se Access risponde ancora 302 verso il login, il token non sta passando Access
+    const location = resp.headers.get("location") || "";
+    if (resp.status === 302 && location.includes("cloudflareaccess.com")) {
+      return new Response(
+        JSON.stringify({
+          online: false,
+          status: resp.status,
+          error: "access_redirect",
+        }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        }
+      );
+    }
+
+    // 200 (UI attiva) o 401/403 di TrueNAS => online; 502/503/530 => tunnel/host spento
+    const isOnline = resp.status >= 200 && resp.status < 500;
 
     return new Response(
       JSON.stringify({
