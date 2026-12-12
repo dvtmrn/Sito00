@@ -7,9 +7,9 @@ export default defineConfig({
     starlight({
       customCss: ['./src/styles/custom.css'],
       logo: {
-        dark: './src/assets/',
+        dark: './src/assets/servers-at-home_black.png',
         light: './src/assets/servers-at-home_black.png',
-        alt: 'servers-at-home_black.png',
+        alt: 'Home Lab',
       },
       editLink: {
         baseUrl: 'https://github.com/dvtmrn/Sito00/edit/main/docs/',
@@ -28,7 +28,7 @@ export default defineConfig({
             {
               label: 'Locale',
               link: '/locale/',
-            },            
+            },
             'utility',
           ],
         }),
