@@ -4,12 +4,14 @@
       <img src="/images/power.png" alt="Accendi" class="btn-icon" />
       <span>Accendi TrueNAS</span>
     </button>
+  </div>
+  <div class="wol-status-row">
+    <p id="status-truenas-msg" aria-live="polite">Stato: ⚪ Controllo...</p>
     <button id="status-truenas-btn" type="button">
       <img src="/images/aggiorna.png" alt="Aggiorna stato" class="btn-icon" />
       <span>Aggiorna</span>
     </button>
   </div>
-  <p id="status-truenas-msg" aria-live="polite">Stato: ⚪ Controllo...</p>
   <p id="wake-truenas-msg" aria-live="polite"></p>
 </div>
 
@@ -80,7 +82,15 @@
     gap: 0.4rem;
     flex-wrap: wrap;
   }
-  .wol-actions button {
+  .wol-status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.4rem;
+  }
+  .wol-actions button,
+  .wol-status-row button {
     display: inline-flex;
     align-items: center;
     gap: 0.28rem;
@@ -90,7 +100,8 @@
     cursor: pointer;
     border-radius: 4px;
   }
-  .wol-actions button:disabled {
+  .wol-actions button:disabled,
+  .wol-status-row button:disabled {
     opacity: 0.6;
     cursor: wait;
   }
@@ -101,12 +112,12 @@
     flex-shrink: 0;
   }
   #status-truenas-msg {
-    margin-top: 0.4rem;
+    margin: 0;
     font-size: 0.8rem;
     font-weight: 600;
   }
   #wake-truenas-msg {
-    margin-top: 0.2rem;
+    margin-top: 0.25rem;
     font-size: 0.75rem;
   }
 </style>
