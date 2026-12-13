@@ -58,31 +58,31 @@
 </div>
 
 <script is:inline>
-  const RPI_STATS_URL = "https://glances.mdv0.workers.dev";
+  var RPI_STATS_URL = "https://glances.mdv0.workers.dev";
 
   function rpiSetBar(id, pct) {
-    const el = document.getElementById(id);
+    var el = document.getElementById(id);
     if (!el) return;
-    const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
-    el.style.width = `${clamped}%`;
+    var clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+    el.style.width = clamped + "%";
   }
 
   function rpiFormatUptime(raw) {
     if (!raw || typeof raw !== "string") return "--";
-    const m = raw.match(/(\d+)\s*days?,\s*(\d+):(\d+):(\d+)/i);
-    if (m) return `${m[1]}d ${m[2]}h`;
+    var m = raw.match(/(\d+)\s*days?,\s*(\d+):(\d+):(\d+)/i);
+    if (m) return m[1] + "d " + m[2] + "h";
     return raw;
   }
 
   async function loadRpiStats() {
-    const statusEl = document.getElementById("rpi-status-text");
-    const btn = document.getElementById("rpi-refresh-btn");
+    var statusEl = document.getElementById("rpi-status-text");
+    var btn = document.getElementById("rpi-refresh-btn");
     if (btn) btn.disabled = true;
 
     try {
-      const res = await fetch(RPI_STATS_URL, { cache: "no-store" });
+      var res = await fetch(RPI_STATS_URL, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      const d = await res.json();
+      var d = await res.json();
 
       if (statusEl) {
         statusEl.textContent = d.online
@@ -90,24 +90,26 @@
           : "Stato: 🔴 Offline";
       }
 
-      document.getElementById("rpi-cpu").textContent = `${d.cpuPercent ?? "--"}%`;
-      document.getElementById("rpi-load").textContent = d.load1 ?? "--";
+      document.getElementById("rpi-cpu").textContent = (d.cpuPercent != null ? d.cpuPercent : "--") + "%";
+      document.getElementById("rpi-load").textContent = d.load1 != null ? d.load1 : "--";
       rpiSetBar("rpi-cpu-bar", d.cpuPercent);
 
-      document.getElementById("rpi-ram-free").textContent = d.ramFree ?? "--";
-      document.getElementById("rpi-ram-tot").textContent = d.ramTotal ?? "--";
+      document.getElementById("rpi-ram-free").textContent = d.ramFree != null ? d.ramFree : "--";
+      document.getElementById("rpi-ram-tot").textContent = d.ramTotal != null ? d.ramTotal : "--";
       rpiSetBar("rpi-ram-bar", d.ramUsedPercent);
 
-      document.getElementById("rpi-disk-free").textContent = d.diskFree ?? "--";
-      document.getElementById("rpi-disk-tot").textContent = d.diskTotal ?? "--";
+      document.getElementById("rpi-disk-free").textContent = d.diskFree != null ? d.diskFree : "--";
+      document.getElementById("rpi-disk-tot").textContent = d.diskTotal != null ? d.diskTotal : "--";
       rpiSetBar("rpi-disk-bar", d.diskUsedPercent);
 
-      document.getElementById("rpi-temp").textContent = `${d.temp ?? "--"}°C`;
-      document.getElementById("rpi-temp-max").textContent = `${d.tempMax ?? d.temp ?? "--"}°C`;
-      rpiSetBar("rpi-temp-bar", d.temp ? (Number(d.temp) / 85) * 100 : 0);
+      var tNow = d.temp != null ? d.temp : "--";
+      var tMax = d.tempMax != null ? d.tempMax : tNow;
+      document.getElementById("rpi-temp").textContent = tNow + "°C";
+      document.getElementById("rpi-temp-max").textContent = tMax + "°C";
+      rpiSetBar("rpi-temp-bar", d.temp != null ? (Number(d.temp) / 85) * 100 : 0);
 
       document.getElementById("rpi-up").textContent = rpiFormatUptime(d.uptime);
-    } catch {
+    } catch (e) {
       if (statusEl) {
         statusEl.textContent = "Stato: 🔴 Offline / Non raggiungibile";
       }
@@ -117,7 +119,8 @@
     }
   }
 
-  document.getElementById("rpi-refresh-btn")?.addEventListener("click", loadRpiStats);
+  var rpiBtn = document.getElementById("rpi-refresh-btn");
+  if (rpiBtn) rpiBtn.addEventListener("click", loadRpiStats);
   loadRpiStats();
   document.addEventListener("astro:page-load", loadRpiStats);
 </script>
@@ -164,4 +167,21 @@
   }
   .rpi-lbl {
     font-weight: 700;
-    font-
+    font-size: 0.66rem;
+    opacity: 0.85;
+  }
+  .rpi-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.08rem;
+  }
+  .rpi-fill {
+    height: 100%;
+    background: #94a3b8;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+</style>
