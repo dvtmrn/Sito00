@@ -5,7 +5,7 @@
   <button
     type="button"
     id="rpi-refresh-btn"
-    style="padding: 0.35rem 0.65rem; border-radius: 0.4rem; border: 1px solid var(--sl-color-gray-5); background: transparent; color: inherit; font-weight: 600; font-size: 0.78rem; line-height: 1.2; cursor: pointer;"
+    style="padding: 0.35rem 0.65rem; border-radius: 0.25rem; border: 1px solid #8f8f9d; background: #e9e9ed; color: #000000; font-weight: 500; font-size: 0.82rem; line-height: 1.2; cursor: pointer;"
   >
     ↻ Aggiorna
   </button>
@@ -102,86 +102,4 @@
       document.getElementById("rpi-disk-tot").textContent = d.diskTotal != null ? d.diskTotal : "--";
       rpiSetBar("rpi-disk-bar", d.diskUsedPercent);
 
-      var tNow = d.temp != null ? d.temp : "--";
-      var tMax = d.tempMax != null ? d.tempMax : tNow;
-      document.getElementById("rpi-temp").textContent = tNow + "°C";
-      document.getElementById("rpi-temp-max").textContent = tMax + "°C";
-      rpiSetBar("rpi-temp-bar", d.temp != null ? (Number(d.temp) / 85) * 100 : 0);
-
-      document.getElementById("rpi-up").textContent = rpiFormatUptime(d.uptime);
-    } catch (e) {
-      if (statusEl) {
-        statusEl.textContent = "Stato: 🔴 Offline / Non raggiungibile";
-      }
-      document.getElementById("rpi-cpu").textContent = "--%";
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  }
-
-  var rpiBtn = document.getElementById("rpi-refresh-btn");
-  if (rpiBtn) rpiBtn.addEventListener("click", loadRpiStats);
-  loadRpiStats();
-  document.addEventListener("astro:page-load", loadRpiStats);
-</script>
-
-<style>
-  .rpi-bar-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem 0.85rem;
-    padding: 0.45rem 0.65rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
-    background: transparent;
-    font-size: 0.66rem;
-    line-height: 1.15;
-    margin-top: 0.35rem;
-  }
-  .rpi-metric {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-width: 82px;
-  }
-  .rpi-ico {
-    font-size: 0.85rem;
-    opacity: 0.8;
-  }
-  .rpi-data {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    min-width: 62px;
-  }
-  .rpi-top, .rpi-sub {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.35rem;
-    font-size: 0.66rem;
-  }
-  .rpi-val {
-    font-weight: 400;
-    font-size: 0.66rem;
-  }
-  .rpi-lbl {
-    font-weight: 700;
-    font-size: 0.66rem;
-    opacity: 0.85;
-  }
-  .rpi-track {
-    width: 100%;
-    height: 2px;
-    background: rgba(148, 163, 184, 0.25);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 0.08rem;
-  }
-  .rpi-fill {
-    height: 100%;
-    background: #94a3b8;
-    border-radius: 999px;
-    transition: width 0.3s ease;
-  }
-</style>
+      var tNow = d.temp != null ? d.temp :
