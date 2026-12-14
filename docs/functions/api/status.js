@@ -2,15 +2,18 @@ export async function onRequestGet(context) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-  const headers = {};
+  const headers = {
+    Accept: "application/json",
+  };
+
   if (context.env.CF_ACCESS_CLIENT_ID && context.env.CF_ACCESS_CLIENT_SECRET) {
     headers["CF-Access-Client-Id"] = context.env.CF_ACCESS_CLIENT_ID;
     headers["CF-Access-Client-Secret"] = context.env.CF_ACCESS_CLIENT_SECRET;
   }
 
   try {
-    const resp = await fetch("https://true.dvtmrn.com", {
-      method: "HEAD",
+    const resp = await fetch("https://glances.mdv0.workers.dev", {
+      method: "GET",
       headers,
       redirect: "manual",
       signal: controller.signal,
@@ -33,13 +36,29 @@ export async function onRequestGet(context) {
       );
     }
 
-    // 200 (UI attiva) o 401/403 di TrueNAS => online; 502/503/530 => tunnel/host spento
+    // 200 (dati Glances OK) o 401/403 applicativi => online; 502/503/530/5xx => host/tunnel spento o errore gateway
     const isOnline = resp.status >= 200 && resp.status < 500;
+
+    let data = null;
+    const contentType = resp.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) {
+      data = await resp.json().catch(() => null);
+    } else {
+      const rawText = await resp.text().catch(() => "");
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          data = rawText;
+        }
+      }
+    }
 
     return new Response(
       JSON.stringify({
         online: isOnline,
         status: resp.status,
+        data,
       }),
       {
         status: 200,
