@@ -15,62 +15,95 @@
   <p id="wake-truenas-msg" aria-live="polite"></p>
 </div>
 
-<script>
-  const wakeBtn = document.getElementById("wake-truenas-btn");
-  const statusBtn = document.getElementById("status-truenas-btn");
-  const statusMsg = document.getElementById("status-truenas-msg");
-  const wakeMsg = document.getElementById("wake-truenas-msg");
+<script is:inline>
+  (function () {
+    if (window.__wakeTruenasBound) {
+      if (typeof window.__wakeTruenasCheckStatus === "function") {
+        window.__wakeTruenasCheckStatus();
+      }
+      return;
+    }
+    window.__wakeTruenasBound = true;
 
-  async function checkStatus() {
-    if (!statusBtn || !statusMsg) return;
-    statusBtn.disabled = true;
-    statusMsg.textContent = "Stato: ⚪ Verifica...";
+    async function checkStatus() {
+      var statusBtn = document.getElementById("status-truenas-btn");
+      var statusMsg = document.getElementById("status-truenas-msg");
+      if (!statusBtn || !statusMsg) return;
 
-    try {
-      const resp = await fetch("/api/status", {
-        method: "GET",
-        headers: { Accept: "application/json" },
-      });
-      const data = await resp.json();
+      statusBtn.disabled = true;
+      statusMsg.textContent = "Stato: ⚪ Verifica...";
 
-      if (data.online) {
-        statusMsg.textContent = "Stato: 🟢 Online";
-      } else {
+      try {
+        var resp = await fetch("/api/status?t=" + Date.now(), {
+          method: "GET",
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+        });
+        var data = await resp.json();
+
+        if (data && data.online) {
+          statusMsg.textContent = "Stato: 🟢 Online";
+        } else {
+          statusMsg.textContent = "Stato: 🔴 Offline";
+        }
+      } catch {
         statusMsg.textContent = "Stato: 🔴 Offline";
+      } finally {
+        var btnAfter = document.getElementById("status-truenas-btn");
+        if (btnAfter) btnAfter.disabled = false;
       }
-    } catch {
-      statusMsg.textContent = "Stato: 🔴 Offline";
-    } finally {
-      statusBtn.disabled = false;
     }
-  }
 
-  wakeBtn?.addEventListener("click", async () => {
-    if (!wakeBtn || !wakeMsg) return;
-    wakeBtn.disabled = true;
-    wakeMsg.textContent = "Invio Magic Packet...";
+    window.__wakeTruenasCheckStatus = checkStatus;
 
-    try {
-      const resp = await fetch("/api/wake", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-      });
-      const data = await resp.json().catch(() => ({}));
+    document.addEventListener("click", async function (ev) {
+      var target = ev.target;
+      if (!target || !target.closest) return;
 
-      if (resp.ok && data.ok !== false) {
-        wakeMsg.textContent = data.message || "Magic packet inviato.";
-      } else {
-        wakeMsg.textContent = `Errore (${resp.status}): ${data.message || "richiesta rifiutata"}`;
+      if (target.closest("#status-truenas-btn")) {
+        ev.preventDefault();
+        checkStatus();
+        return;
       }
-    } catch {
-      wakeMsg.textContent = "Errore di rete.";
-    } finally {
-      wakeBtn.disabled = false;
-    }
-  });
 
-  statusBtn?.addEventListener("click", checkStatus);
-  checkStatus();
+      if (target.closest("#wake-truenas-btn")) {
+        ev.preventDefault();
+        var wakeBtn = document.getElementById("wake-truenas-btn");
+        var wakeMsg = document.getElementById("wake-truenas-msg");
+        if (!wakeBtn || !wakeMsg) return;
+
+        wakeBtn.disabled = true;
+        wakeMsg.textContent = "Invio Magic Packet...";
+
+        try {
+          var resp = await fetch("/api/wake", {
+            method: "POST",
+            cache: "no-store",
+            headers: { Accept: "application/json" },
+          });
+          var data = await resp.json().catch(function () { return {}; });
+
+          if (resp.ok && data.ok !== false) {
+            wakeMsg.textContent = data.message || "Magic packet inviato.";
+          } else {
+            wakeMsg.textContent = "Errore (" + resp.status + "): " + (data.message || "richiesta rifiutata");
+          }
+        } catch {
+          wakeMsg.textContent = "Errore di rete.";
+        } finally {
+          var btnAfter = document.getElementById("wake-truenas-btn");
+          if (btnAfter) btnAfter.disabled = false;
+        }
+      }
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", checkStatus);
+    } else {
+      checkStatus();
+    }
+    document.addEventListener("astro:page-load", checkStatus);
+  })();
 </script>
 
 <style>
