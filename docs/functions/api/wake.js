@@ -1,4 +1,3 @@
-
 export async function onRequestPost(context) {
   const secret = context.env.WOL_SECRET;
   if (!secret) {
@@ -11,11 +10,28 @@ export async function onRequestPost(context) {
     );
   }
 
+  const cfClientId = context.env.CF_ACCESS_CLIENT_ID;
+  const cfClientSecret = context.env.CF_ACCESS_CLIENT_SECRET;
+  if (!cfClientId || !cfClientSecret) {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        message: "CF_ACCESS_CLIENT_ID o CF_ACCESS_CLIENT_SECRET non configurati su Pages",
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  }
+
   try {
     const resp = await fetch("https://wol-true.mdv0.workers.dev", {
       method: "POST",
       headers: {
         "X-Wol-Secret": secret,
+        "CF-Access-Client-Id": cfClientId,
+        "CF-Access-Client-Secret": cfClientSecret,
         "Content-Type": "application/json",
       },
     });
