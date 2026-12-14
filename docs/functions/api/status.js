@@ -20,7 +20,6 @@ export async function onRequestGet(context) {
     });
     clearTimeout(timeoutId);
 
-    // Se Access risponde ancora 302 verso il login, il token non sta passando Access
     const location = resp.headers.get("location") || "";
     if (resp.status === 302 && location.includes("cloudflareaccess.com")) {
       return new Response(
@@ -36,38 +35,28 @@ export async function onRequestGet(context) {
       );
     }
 
-    // 200 (dati Glances OK) o 401/403 applicativi => online; 502/503/530/5xx => host/tunnel spento o errore gateway
     const isOnline = resp.status >= 200 && resp.status < 500;
-
-    let data = null;
-    const contentType = resp.headers.get("content-type") || "";
-    if (contentType.includes("application/json")) {
-      data = await resp.json().catch(() => null);
-    } else {
-      const rawText = await resp.text().catch(() => "");
-      if (rawText) {
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          data = rawText;
-        }
+    const rawText = await resp.text().catch(() => "");
+    let parsed = {};
+    if (rawText) {
+      try {
+        parsed = JSON.parse(rawText);
+      } catch {
+        parsed = {};
       }
     }
 
-    return new Response(
-      JSON.stringify({
-        online: isOnline,
-        status: resp.status,
-        data,
-      }),
-      {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "no-store",
-        },
-      }
-    );
+    const payload = (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed))
+      ? Object.assign({ online: isOnline, status: resp.status }, parsed)
+      : { online: isOnline, status: resp.status, data: parsed };
+
+    return new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      },
+    });
   } catch (err) {
     clearTimeout(timeoutId);
     return new Response(
