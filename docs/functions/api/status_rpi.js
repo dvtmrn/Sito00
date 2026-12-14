@@ -12,7 +12,7 @@ export async function onRequestGet(context) {
   }
 
   try {
-    const resp = await fetch("https://truestatus.mdv0.workers.dev", {
+    const resp = await fetch("https://glances.mdv0.workers.dev", {
       method: "GET",
       headers,
       redirect: "manual",
@@ -35,6 +35,7 @@ export async function onRequestGet(context) {
       );
     }
 
+    const isOnline = resp.status >= 200 && resp.status < 500;
     const rawText = await resp.text().catch(() => "");
     let parsed = {};
     if (rawText) {
@@ -45,15 +46,10 @@ export async function onRequestGet(context) {
       }
     }
 
-    const hasParsedObj = typeof parsed === "object" && parsed !== null && !Array.isArray(parsed);
-    const isOnline =
-      hasParsedObj && typeof parsed.online === "boolean"
-        ? parsed.online
-        : resp.status >= 200 && resp.status < 500;
-
-    const payload = hasParsedObj
-      ? Object.assign({ status: resp.status }, parsed, { online: isOnline })
-      : { online: isOnline, status: resp.status, data: parsed };
+    const payload =
+      typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)
+        ? Object.assign({ online: isOnline, status: resp.status }, parsed)
+        : { online: isOnline, status: resp.status, data: parsed };
 
     return new Response(JSON.stringify(payload), {
       status: 200,
