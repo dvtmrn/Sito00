@@ -34,14 +34,14 @@
       statusMsg.textContent = "Stato: ⚪ Verifica...";
 
       try {
-        var resp = await fetch("/api/status?t=" + Date.now(), {
+        var resp = await fetch("/api/status_truenas?t=" + Date.now(), {
           method: "GET",
           cache: "no-store",
           headers: { Accept: "application/json" },
         });
         var data = await resp.json();
 
-        if (data && data.online) {
+        if (data && data.online === true) {
           statusMsg.textContent = "Stato: 🟢 Online";
         } else {
           statusMsg.textContent = "Stato: 🔴 Offline";
