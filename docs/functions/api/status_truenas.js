@@ -1,5 +1,5 @@
 export async function onRequestGet(context) {
-  const endpoint = "https://truestatus.mdv00.workers.dev";
+  const endpoint = "https://truestatus.mdv0.workers.dev";
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 5000);
 
