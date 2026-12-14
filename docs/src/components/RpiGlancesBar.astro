@@ -58,7 +58,7 @@
 </div>
 
 <script is:inline>
-  var RPI_STATS_URL = "https://glances.mdv0.workers.dev";
+  var RPI_STATS_URL = "/api/status";
   var RPI_LOADING = false;
 
   function rpiSetBar(id, pct) {
@@ -89,10 +89,14 @@
     try {
       var res = await fetch(RPI_STATS_URL + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      var d = await res.json();
+      var payload = await res.json();
+      var d = (payload && typeof payload.data === "object" && payload.data !== null)
+        ? Object.assign({ online: payload.online }, payload.data)
+        : payload;
 
+      var isOnline = d.online !== false && !d.error;
       if (statusEl) {
-        statusEl.textContent = d.online
+        statusEl.textContent = isOnline
           ? "Stato: 🟢 Online"
           : "Stato: 🔴 Offline";
       }
