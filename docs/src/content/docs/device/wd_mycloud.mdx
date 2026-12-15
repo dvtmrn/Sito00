@@ -1,1 +1,29 @@
+---
+title: WD My Cloud (NAS2)
+description: "Accesso tramite:"
+---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard
+    title="Tunnel"
+    description="Accesso tramite Tunnel Cloudflare (*.dvtmrn.com)"
+    href="/device/truenas_apps/tunnel/"
+  />
+  <LinkCard
+    title="Nginx Proxy Manager"
+    description="Accesso tramite Nginx Proxy Manager (*.mdv0.duckdns.org)"
+    href="/device/truenas_apps/npm/"
+  />
+  <LinkCard
+    title="Workers"
+    description="Accesso tramite Cloudflare Workers (*.mdv0.workers.dev)"
+    href="/device/truenas_apps/workers/"
+  />
+  <LinkCard
+    title="Terminale SSH"
+    description="Accesso terminale remoto su TrueNAS"
+    href="/device/truenas_apps/ssht/"
+  />
+</CardGrid>
 
