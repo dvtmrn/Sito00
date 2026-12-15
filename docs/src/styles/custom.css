@@ -270,7 +270,7 @@
 :root[data-theme="light"] header,
 :root[data-theme="light"] .header,
 :root[data-theme="light"] [data-has-sidebar] header {
-  background-color: #eef2ff !important;
+  background-color: #cbd5e1 !important;
   color: #111827 !important;
 }
 
