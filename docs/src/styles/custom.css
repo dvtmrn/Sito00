@@ -247,3 +247,12 @@
 #starlight__sidebar li.container-sidebar-entry:focus-within > .container-group-link {
   display: block !important;
 }
+
+
+/* Nasconde il pulsante/menu "Copy page" accanto al titolo di pagina */
+[class*="copy-page" i],
+[data-copy-page],
+button[aria-label*="copy page" i],
+button[title*="copy page" i] {
+  display: none !important;
+}
