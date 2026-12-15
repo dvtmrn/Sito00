@@ -22,10 +22,6 @@ export default defineConfig({
               link: '/applicazioni/',
             },
             {
-              label: 'Device',
-              link: '/device/',
-            },
-            {
               label: 'Locale',
               link: '/locale/',
             },
