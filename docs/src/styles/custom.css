@@ -253,3 +253,11 @@
 .markdown-actions {
   display: none !important;
 }
+
+/* Colore di sfondo personalizzato per la barra superiore cerchiata */
+header,
+.header,
+[data-has-sidebar] header {
+  background-color: #eef2ff !important;
+}
+
