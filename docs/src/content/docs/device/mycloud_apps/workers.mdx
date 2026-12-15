@@ -1,30 +1,48 @@
 ---
-title: TrueNAS — Workers Cloudflare
-description: Applicazioni raggiungibili *.mdv0.workers.dev
+title: Applicazioni
+description: Accesso rapido alle applicazioni esposte tramite Tunnel, NPM e Workers
+tableOfContents: false
 ---
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-<CardGrid>
-  <LinkCard
-    title="FileBrowser Quantum"
-    description="File manager WEB "
-    href="https://fbq.mdv0.workers.dev"
-    target="_blank"
-    rel="noopener noreferrer"
-  />
-  <LinkCard
-    title="SFTPGo"
-    description="Gestione file SFTP/Web"
-    href="https://sftpgo.mdv0.workers.dev"
-    target="_blank"
-    rel="noopener noreferrer"
-  />
-  <LinkCard
-    title="TrueNAS Scale"
-    description="WEB UI TrueNAS"
-    href="https://true.mdv0.workers.dev"
-    target="_blank"
-    rel="noopener noreferrer"
-  />
-</CardGrid>
+<div class="app-grid-3">
+  <div class="app-col">
+    <h2>TUNNEL</h2>
+    <p>Tunnel di Cloudflare</p>
+    <ul>
+      <li><a href="https://fbq.dvtmrn.com" target="_blank" rel="noopener noreferrer">🏠 File Browser Quantum</a></li>
+      <li><a href="https://sftpgo.dvtmrn.com" target="_blank" rel="noopener noreferrer">🗂️ SFTPGo</a></li>
+      <li><a href="https://true.dvtmrn.com" target="_blank" rel="noopener noreferrer">🧊 TrueNAS Scale</a></li>
+      <li><a href="https://fb.dvtmrn.com" target="_blank" rel="noopener noreferrer">💾 FileBrowser</a></li>
+    </ul>
+  </div>
 
+  <div class="app-col">
+    <h2>NPM</h2>
+    <p>Nginx Proxy Manager</p>
+    <ul>
+      <li><a href="https://fbq.mdv0.duckdns.org" target="_blank" rel="noopener noreferrer">🏠 File Browser Quantum</a></li>
+      <li><a href="https://sftpgo.mdv0.duckdns.org" target="_blank" rel="noopener noreferrer">🗂️ SFTPGo</a></li>
+      <li><a href="https://true.mdv0.duckdns.org" target="_blank" rel="noopener noreferrer">🧊 TrueNAS Scale</a></li>
+    </ul>
+  </div>
+
+  <div class="app-col">
+    <h2>WORKERS</h2>
+    <p>Cloudflare Workers</p>
+    <ul>
+      <li><a href="https://fbq.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">🏠 File Browser Quantum</a></li>
+      <li><a href="https://sftpgo.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">🗂️ SFTPGo</a></li>
+      <li><a href="https://true.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">🧊 TrueNAS Scale</a></li>
+      <li><a href="https://fb.mdv0.workers.dev" target="_blank" rel="noopener noreferrer">💾 FileBrowser</a></li>
+    </ul>
+  </div>
+
+  <div class="app-col">
+    <h2>SSH</h2>
+    <p>Accesso terminale</p>
+    <ul>
+      <li><a href="https://sshr.dvtmrn.com" target="_blank" rel="noopener noreferrer">🍓 SSH Raspberry</a></li>
+      <li><a href="https://ssht.dvtmrn.com" target="_blank" rel="noopener noreferrer">🖥️ SSH TrueNas</a></li>
+      </ul>
+  </div>
+</div>
