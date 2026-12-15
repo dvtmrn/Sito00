@@ -1,7 +1,7 @@
 <div class="rpi-status-row">
   <p id="rpi-status-text" aria-live="polite">Stato: ⚪ Controllo Raspberry in corso...</p>
   <button type="button" id="rpi-refresh-btn">
-    <img src="/images/aggiorna.png" alt="Aggiorna stato" class="btn-icon" />
+    <img src="/images/aggiorna.png" alt="Aggiorna stato" class="rpi-btn-icon" />
     <span>Aggiorna</span>
   </button>
 </div>
@@ -74,7 +74,7 @@
     if (!btn) return;
     btn.disabled = isLoading;
     btn.innerHTML =
-      '<img src="/images/aggiorna.png" alt="Aggiorna stato" class="btn-icon" />' +
+      '<img src="/images/aggiorna.png" alt="Aggiorna stato" class="rpi-btn-icon" />' +
       "<span>" + (isLoading ? "Aggiornamento..." : "Aggiorna") + "</span>";
   }
 
@@ -152,7 +152,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     margin-top: 0.4rem;
     margin-bottom: 0.45rem;
   }
@@ -160,26 +160,35 @@
     margin: 0;
     font-size: 0.8rem;
     font-weight: 600;
+    white-space: nowrap;
   }
   #rpi-refresh-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28rem;
-    padding: 0.22rem 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1.1;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.28rem !important;
+    padding: 0.22rem 0.5rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.1 !important;
     cursor: pointer;
     border-radius: 4px;
+    width: auto !important;
+    max-width: fit-content !important;
+    flex-shrink: 0;
   }
   #rpi-refresh-btn:disabled {
     opacity: 0.6;
     cursor: wait;
   }
-  .btn-icon {
-    width: 12px;
-    height: 12px;
-    object-fit: contain;
-    flex-shrink: 0;
+  #rpi-refresh-btn img.rpi-btn-icon {
+    width: 12px !important;
+    height: 12px !important;
+    min-width: 12px !important;
+    max-width: 12px !important;
+    max-height: 12px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+    margin: 0 !important;
   }
   .rpi-bar-wrap {
     display: flex;
