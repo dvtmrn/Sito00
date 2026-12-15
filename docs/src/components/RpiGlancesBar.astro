@@ -1,8 +1,13 @@
-<div class="rpi-status-row">
-  <p id="rpi-status-text" aria-live="polite">Stato: ⚪ Controllo Raspberry in corso...</p>
-  <button type="button" id="rpi-refresh-btn">
-    <img src="/images/aggiorna.png" alt="Aggiorna stato" class="rpi-btn-icon" />
-    <span>Aggiorna</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.45rem;">
+  <div id="rpi-status-text" style="font-size: 0.85rem; color: var(--sl-color-gray-3);">
+    Stato: ⚪ Controllo Raspberry in corso...
+  </div>
+  <button
+    type="button"
+    id="rpi-refresh-btn"
+    style="padding: 0.35rem 0.65rem; border-radius: 0.25rem; border: 1px solid #8f8f9d; background: #e9e9ed; color: #000000; font-weight: 500; font-size: 0.82rem; line-height: 1.2; cursor: pointer;"
+  >
+    ↻ Aggiorna
   </button>
 </div>
 
@@ -70,21 +75,16 @@
     return raw;
   }
 
-  function rpiSetRefreshButtonState(btn, isLoading) {
-    if (!btn) return;
-    btn.disabled = isLoading;
-    btn.innerHTML =
-      '<img src="/images/aggiorna.png" alt="Aggiorna stato" class="rpi-btn-icon" />' +
-      "<span>" + (isLoading ? "Aggiornamento..." : "Aggiorna") + "</span>";
-  }
-
   async function loadRpiStats() {
     if (RPI_LOADING) return;
     RPI_LOADING = true;
 
     var statusEl = document.getElementById("rpi-status-text");
     var btn = document.getElementById("rpi-refresh-btn");
-    rpiSetRefreshButtonState(btn, true);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "↻ Aggiornamento...";
+    }
 
     try {
       var res = await fetch(RPI_STATS_URL + "?t=" + Date.now(), { cache: "no-store" });
@@ -127,7 +127,11 @@
       document.getElementById("rpi-cpu").textContent = "--%";
     } finally {
       RPI_LOADING = false;
-      rpiSetRefreshButtonState(document.getElementById("rpi-refresh-btn"), false);
+      var btnAfter = document.getElementById("rpi-refresh-btn");
+      if (btnAfter) {
+        btnAfter.disabled = false;
+        btnAfter.textContent = "↻ Aggiorna";
+      }
     }
   }
 
@@ -148,47 +152,8 @@
 </script>
 
 <style>
-  .rpi-status-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: nowrap;
-    margin-top: 0.4rem;
-    margin-bottom: 0.45rem;
-  }
-  #rpi-status-text {
-    margin: 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  #rpi-refresh-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 0.28rem !important;
-    padding: 0.22rem 0.5rem !important;
-    font-size: 0.75rem !important;
-    line-height: 1.1 !important;
-    cursor: pointer;
-    border-radius: 4px;
-    width: auto !important;
-    max-width: fit-content !important;
-    flex-shrink: 0;
-  }
-  #rpi-refresh-btn:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
-  #rpi-refresh-btn img.rpi-btn-icon {
-    width: 12px !important;
-    height: 12px !important;
-    min-width: 12px !important;
-    max-width: 12px !important;
-    max-height: 12px !important;
-    object-fit: contain !important;
-    flex-shrink: 0 !important;
-    display: inline-block !important;
-    margin: 0 !important;
+  #rpi-refresh-btn:hover:not(:disabled) {
+    background: #d0d0d7 !important;
   }
   .rpi-bar-wrap {
     display: flex;
