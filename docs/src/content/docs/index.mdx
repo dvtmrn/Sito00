@@ -4,6 +4,7 @@ description: Home Lab
 ---
 import WakeTruenas from '../../components/WakeTruenas.astro';
 import RpiGlancesBar from '../../components/RpiGlancesBar.astro';
+import WD_Status from '../../components/WD_Status.astro';
 
 ## Wake-on-LAN
 
@@ -112,9 +113,7 @@ import RpiGlancesBar from '../../components/RpiGlancesBar.astro';
           </a>
         </li>
       </ul>
-      <div style="font-size: 0.9rem; color: var(--sl-color-gray-3);">
-        Stato: ⚪ Controllo WD non ancora configurato
-      </div>
+      <WD_Status />
     </div>
   </div>
 
