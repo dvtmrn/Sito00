@@ -1,5 +1,5 @@
 export async function onRequestGet(context) {
-  const endpoint = "https://wdstatus.mdv0.workers.dev";
+  const endpoint = "https://wd-status.mdv0.workers.dev";
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 5000);
 
