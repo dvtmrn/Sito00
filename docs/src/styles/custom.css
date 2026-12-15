@@ -254,10 +254,28 @@
   display: none !important;
 }
 
-/* Colore di sfondo personalizzato per la barra superiore cerchiata */
-header,
-.header,
-[data-has-sidebar] header {
+/* Sfondo e colore testo header adattati al tema attivo */
+:root[data-theme="dark"] header,
+:root[data-theme="dark"] .header,
+:root[data-theme="dark"] [data-has-sidebar] header {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+
+:root[data-theme="dark"] header a,
+:root[data-theme="dark"] .header a {
+  color: #f9fafb !important;
+}
+
+:root[data-theme="light"] header,
+:root[data-theme="light"] .header,
+:root[data-theme="light"] [data-has-sidebar] header {
   background-color: #eef2ff !important;
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] header a,
+:root[data-theme="light"] .header a {
+  color: #111827 !important;
 }
 
