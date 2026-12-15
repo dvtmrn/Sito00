@@ -1,1 +1,108 @@
+<div class="wd-status-box">
+  <div class="wd-status-row">
+    <p id="status-wd-msg" aria-live="polite">Stato: ⚪ Controllo...</p>
+    <button id="status-wd-btn" type="button">
+      <img src="/images/aggiorna.png" alt="Aggiorna stato" class="btn-icon" />
+      <span>Aggiorna</span>
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__wdStatusBound) {
+      if (typeof window.__wdStatusCheckStatus === "function") {
+        window.__wdStatusCheckStatus();
+      }
+      return;
+    }
+    window.__wdStatusBound = true;
+
+    async function checkStatus() {
+      var statusBtn = document.getElementById("status-wd-btn");
+      var statusMsg = document.getElementById("status-wd-msg");
+      if (!statusBtn || !statusMsg) return;
+
+      statusBtn.disabled = true;
+      statusMsg.textContent = "Stato: ⚪ Verifica...";
+
+      try {
+        var resp = await fetch("/api/status_wd?t=" + Date.now(), {
+          method: "GET",
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+        });
+        var data = await resp.json();
+
+        if (data && data.online === true) {
+          statusMsg.textContent = "Stato: 🟢 Online";
+        } else {
+          statusMsg.textContent = "Stato: 🔴 Offline";
+        }
+      } catch {
+        statusMsg.textContent = "Stato: 🔴 Offline";
+      } finally {
+        var btnAfter = document.getElementById("status-wd-btn");
+        if (btnAfter) btnAfter.disabled = false;
+      }
+    }
+
+    window.__wdStatusCheckStatus = checkStatus;
+
+    document.addEventListener("click", async function (ev) {
+      var target = ev.target;
+      if (!target || !target.closest) return;
+
+      if (target.closest("#status-wd-btn")) {
+        ev.preventDefault();
+        checkStatus();
+      }
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", checkStatus);
+    } else {
+      checkStatus();
+    }
+    document.addEventListener("astro:page-load", checkStatus);
+  })();
+</script>
+
+<style>
+  .wd-status-box {
+    margin: 0.25rem 0;
+  }
+  .wd-status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+  }
+  .wd-status-row button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.22rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.1;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .wd-status-row button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .btn-icon {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  #status-wd-msg {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+</style>
 
