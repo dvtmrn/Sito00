@@ -249,10 +249,7 @@
 }
 
 
-/* Nasconde il pulsante/menu "Copy page" accanto al titolo di pagina */
-[class*="copy-page" i],
-[data-copy-page],
-button[aria-label*="copy page" i],
-button[title*="copy page" i] {
+/* Nasconde completamente "Copy page" e il relativo menu a tendina */
+.markdown-actions {
   display: none !important;
 }
