@@ -62,7 +62,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const workerUrl = `https://wol-true.mdv0.workers.dev/?target=${encodeURIComponent(target)}`;
+    const workerUrl = `https://wol-lab.mdv0.workers.dev/?target=${encodeURIComponent(target)}`;
     const resp = await fetch(workerUrl, {
       method: "POST",
       headers: {
@@ -87,7 +87,7 @@ export async function onRequestPost(context) {
     return jsonResponse(
       {
         ok: false,
-        message: "Errore durante la chiamata al Worker wol-true",
+        message: "Errore durante la chiamata al Worker wol-lab",
         detail: err instanceof Error ? err.message : String(err),
       },
       502
