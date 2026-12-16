@@ -1,106 +1,101 @@
-<div class="wol-box">
-  <div class="wol-actions">
-    <button id="wake-pdl8778-btn" type="button">
-      <img src="/images/power.png" alt="Accendi" class="btn-icon" />
-      <span>Accendi PDL8778</span>
-    </button>
+---
+title: Home Lab
+description: Device
+---
+import WakeTruenas from '../../components/WakeTruenas.astro';
+import RpiGlancesBar from '../../components/RpiGlancesBar.astro';
+import WakePDL8778 from '../../components/WakePDL8778.astro';
+import WD_Status from '../../components/WD_Status.astro';
+
+<div class="not-content" style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem;">
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.75rem;">
+    <div style="flex: 0 0 200px; text-align: center;">
+      <a href="/device/truenas/" style="display: block; text-decoration: none; color: inherit;">
+        <div style="font-weight: 700; margin-bottom: 0.5rem;">TrueNAS Scale</div>
+        <img
+          src="/images/device-true.jpg"
+          alt="TrueNAS Scale"
+          style="width: 100%; max-height: 130px; object-fit: contain; border-radius: 0.5rem; margin: 0 auto; cursor: pointer;"
+        />
+      </a>
+    </div>
+    <div style="flex: 1 1 260px;">
+      <WakeTruenas />
+    </div>
   </div>
-  <div class="wol-status-row">
-    <p id="status-pdl8778-msg" aria-live="polite">Stato: ⚪ Controllo HP Z440 non ancora configurato</p>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.75rem;">
+    <div style="flex: 0 0 200px; text-align: center;">
+      <a href="/device/raspberry/" style="display: block; text-decoration: none; color: inherit;">
+        <div style="font-weight: 700; margin-bottom: 0.5rem;">Raspberry Pi 3B</div>
+        <img
+          src="/images/device-rasp.jpg"
+          alt="Raspberry Pi 3B"
+          style="width: 100%; max-height: 130px; object-fit: contain; border-radius: 0.5rem; margin: 0 auto; cursor: pointer;"
+        />
+      </a>
+    </div>
+    <div style="flex: 1 1 260px;">
+      <RpiGlancesBar />
+    </div>
   </div>
-  <p id="wake-pdl8778-msg" aria-live="polite"></p>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.75rem;">
+    <div style="flex: 0 0 200px; text-align: center;">
+      <a href="/device/pdl8778/" style="display: block; text-decoration: none; color: inherit;">
+        <div style="font-weight: 700; margin-bottom: 0.5rem;">PDL8778 Z440 Hp</div>
+        <img
+          src="/images/device-hp.jpg"
+          alt="PDL8778 Z440 Hp"
+          style="width: 100%; max-height: 130px; object-fit: contain; border-radius: 0.5rem; margin: 0 auto; cursor: pointer;"
+        />
+      </a>
+    </div>
+    <div style="flex: 1 1 260px;">
+      <WakePDL8778 />
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.75rem;">
+    <div style="flex: 0 0 200px; text-align: center;">
+      <div style="font-weight: 700; margin-bottom: 0.5rem;">WD My Cloud</div>
+      <img
+        src="/images/device_wd_mycloud.jpg"
+        alt="WD My Cloud"
+        style="width: 100%; max-height: 130px; object-fit: contain; border-radius: 0.5rem; margin: 0 auto;"
+      />
+    </div>
+    <div style="flex: 1 1 260px;">
+      <ul style="list-style: none; padding: 0; margin: 0 0 0.65rem 0; display: flex; flex-direction: column; gap: 0.6rem;">
+        <li>
+          <a
+            href="https://wd.mdv0.workers.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 0.5rem; border: 1px solid var(--sl-color-gray-5); background: var(--sl-color-gray-6); text-decoration: none; color: inherit; font-weight: 600;"
+          >
+            <img
+              src="/images/wd-mycloud.png"
+              alt="WD My Cloud"
+              style="width: 16px; height: 16px; max-width: 16px; max-height: 16px; object-fit: contain; flex-shrink: 0; margin: 0;"
+            />
+            <span>WEB UI</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://fb.mdv0.workers.dev/files/NAS/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 0.5rem; border: 1px solid var(--sl-color-gray-5); background: var(--sl-color-gray-6); text-decoration: none; color: inherit; font-weight: 600;"
+          >
+            🗂️ NAS2
+          </a>
+        </li>
+      </ul>
+      <WD_Status />
+    </div>
+  </div>
+
 </div>
-
-<script is:inline>
-  (function () {
-    if (window.__wakePdl8778Bound) return;
-    window.__wakePdl8778Bound = true;
-
-    document.addEventListener("click", async function (ev) {
-      var target = ev.target;
-      if (!target || !target.closest) return;
-
-      if (target.closest("#wake-pdl8778-btn")) {
-        ev.preventDefault();
-        var wakeBtn = document.getElementById("wake-pdl8778-btn");
-        var wakeMsg = document.getElementById("wake-pdl8778-msg");
-        if (!wakeBtn || !wakeMsg) return;
-
-        wakeBtn.disabled = true;
-        wakeMsg.textContent = "Invio Magic Packet (PDL8778)...";
-
-        try {
-          var resp = await fetch("/api/wake?target=pdl8778", {
-            method: "POST",
-            cache: "no-store",
-            headers: { Accept: "application/json" },
-          });
-          var data = await resp.json().catch(function () {
-            return {};
-          });
-
-          if (resp.ok && data.ok !== false) {
-            wakeMsg.textContent = data.message || "Magic packet inviato a PDL8778.";
-          } else {
-            wakeMsg.textContent =
-              "Errore (" + resp.status + "): " + (data.message || "richiesta rifiutata");
-          }
-        } catch {
-          wakeMsg.textContent = "Errore di rete.";
-        } finally {
-          var btnAfter = document.getElementById("wake-pdl8778-btn");
-          if (btnAfter) btnAfter.disabled = false;
-        }
-      }
-    });
-  })();
-</script>
-
-<style>
-  .wol-box {
-    margin: 0.25rem 0;
-  }
-  .wol-actions {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-  }
-  .wol-status-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-top: 0.4rem;
-  }
-  .wol-actions button,
-  .wol-status-row button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28rem;
-    padding: 0.22rem 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1.1;
-    cursor: pointer;
-    border-radius: 4px;
-  }
-  .wol-actions button:disabled,
-  .wol-status-row button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
-  .btn-icon {
-    width: 12px;
-    height: 12px;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-  #status-pdl8778-msg {
-    margin: 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  #wake-pdl8778-msg {
-    margin-top: 0.25rem;
-    font-size: 0.75rem;
-  }
-</style>
