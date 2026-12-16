@@ -73,20 +73,23 @@
         if (!wakeBtn || !wakeMsg) return;
 
         wakeBtn.disabled = true;
-        wakeMsg.textContent = "Invio Magic Packet...";
+        wakeMsg.textContent = "Invio Magic Packet (TrueNAS)...";
 
         try {
-          var resp = await fetch("/api/wake", {
+          var resp = await fetch("/api/wake?target=truenas", {
             method: "POST",
             cache: "no-store",
             headers: { Accept: "application/json" },
           });
-          var data = await resp.json().catch(function () { return {}; });
+          var data = await resp.json().catch(function () {
+            return {};
+          });
 
           if (resp.ok && data.ok !== false) {
-            wakeMsg.textContent = data.message || "Magic packet inviato.";
+            wakeMsg.textContent = data.message || "Magic packet inviato a TrueNAS.";
           } else {
-            wakeMsg.textContent = "Errore (" + resp.status + "): " + (data.message || "richiesta rifiutata");
+            wakeMsg.textContent =
+              "Errore (" + resp.status + "): " + (data.message || "richiesta rifiutata");
           }
         } catch {
           wakeMsg.textContent = "Errore di rete.";
