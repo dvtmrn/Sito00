@@ -1,142 +1,64 @@
-
-<div class="wol-box">
-  <div class="wol-actions">
-    <button id="wake-pdl8778-btn" type="button">
-      <img src="/images/power.png" alt="Accendi" class="btn-icon" />
-      <span>Accendi PC Win11</span>
+<div style="margin: 0.25rem 0;">
+  <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+    <button
+      id="wake-pdl8778-btn"
+      type="button"
+      style="display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.22rem 0.5rem; font-size: 0.75rem; line-height: 1.1; cursor: pointer; border-radius: 4px;"
+    >
+      <img
+        src="/images/power.png"
+        alt="Accendi"
+        style="width: 12px; height: 12px; object-fit: contain; flex-shrink: 0;"
+      />
+      <span>Accendi PDL8778</span>
     </button>
   </div>
-  <div class="wol-status-row">
-    <p id="status-pdl8778-msg" aria-live="polite">Stato: ⚪ Controllo...</p>
-    <button id="status-pdl8778-btn" type="button">
-      <img src="/images/aggiorna.png" alt="Aggiorna stato" class="btn-icon" />
-      <span>Aggiorna</span>
-    </button>
-  </div>
-  <p id="wake-pdl8778-msg" aria-live="polite"></p>
+  <p id="status-pdl8778-msg" aria-live="polite" style="margin: 0.4rem 0 0 0; font-size: 0.8rem; font-weight: 600;">
+    Stato: ⚪ Controllo HP Z440 non ancora configurato
+  </p>
+  <p id="wake-pdl8778-msg" aria-live="polite" style="margin-top: 0.25rem; font-size: 0.75rem;"></p>
 </div>
 
 <script is:inline>
   (function () {
-    if (window.__wakePdl8778Bound) {
-      if (typeof window.__wakePdl8778CheckStatus === "function") {
-        window.__wakePdl8778CheckStatus();
-      }
-      return;
-    }
+    if (window.__wakePdl8778Bound) return;
     window.__wakePdl8778Bound = true;
-
-    async function checkStatus() {
-      var statusBtn = document.getElementById("status-pdl8778-btn");
-      var statusMsg = document.getElementById("status-pdl8778-msg");
-      if (!statusBtn || !statusMsg) return;
-
-      statusBtn.disabled = true;
-      statusMsg.textContent = "Stato: ⚪ Verifica...";
-
-      try {
-        // Collega qui l'endpoint di stato per PDL8778 quando disponibile, es.:
-        // var resp = await fetch("/api/status_pdl8778?t=" + Date.now(), { ... })
-        statusMsg.textContent = "Stato: ⚪ Non monitorato";
-      } catch {
-        statusMsg.textContent = "Stato: 🔴 Offline";
-      } finally {
-        var btnAfter = document.getElementById("status-pdl8778-btn");
-        if (btnAfter) btnAfter.disabled = false;
-      }
-    }
-
-    window.__wakePdl8778CheckStatus = checkStatus;
 
     document.addEventListener("click", async function (ev) {
       var target = ev.target;
       if (!target || !target.closest) return;
 
-      if (target.closest("#status-pdl8778-btn")) {
-        ev.preventDefault();
-        checkStatus();
-        return;
-      }
+      var btn = target.closest("#wake-pdl8778-btn");
+      if (!btn) return;
 
-      if (target.closest("#wake-pdl8778-btn")) {
-        ev.preventDefault();
-        var wakeBtn = document.getElementById("wake-pdl8778-btn");
-        var wakeMsg = document.getElementById("wake-pdl8778-msg");
-        if (!wakeBtn || !wakeMsg) return;
+      ev.preventDefault();
+      var wakeMsg = document.getElementById("wake-pdl8778-msg");
+      if (!wakeMsg) return;
 
-        wakeBtn.disabled = true;
-        wakeMsg.textContent = "Invio Magic Packet (PDL8778)...";
+      btn.disabled = true;
+      wakeMsg.textContent = "Invio Magic Packet (PDL8778)...";
 
-        try {
-          var resp = await fetch("/api/wake?target=pdl8778", {
-            method: "POST",
-            cache: "no-store",
-            headers: { Accept: "application/json" },
-          });
-          var data = await resp.json().catch(function () {
-            return {};
-          });
+      try {
+        var resp = await fetch("/api/wake?target=pdl8778", {
+          method: "POST",
+          cache: "no-store",
+          headers: { Accept: "application/json" }
+        });
+        var data = await resp.json().catch(function () {
+          return {};
+        });
 
-          if (resp.ok && data.ok !== false) {
-            wakeMsg.textContent = data.message || "Magic packet inviato a PDL8778.";
-          } else {
-            wakeMsg.textContent =
-              "Errore (" + resp.status + "): " + (data.message || "richiesta rifiutata");
-          }
-        } catch {
-          wakeMsg.textContent = "Errore di rete.";
-        } finally {
-          var btnAfter = document.getElementById("wake-pdl8778-btn");
-          if (btnAfter) btnAfter.disabled = false;
+        if (resp.ok && data.ok !== false) {
+          wakeMsg.textContent = data.message || "Magic packet inviato a PDL8778.";
+        } else {
+          wakeMsg.textContent =
+            "Errore (" + resp.status + "): " + (data.message || "richiesta rifiutata");
         }
+      } catch (e) {
+        wakeMsg.textContent = "Errore di rete.";
+      } finally {
+        btn.disabled = false;
       }
     });
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", checkStatus);
-    } else {
-      checkStatus();
-    }
-    document.addEventListener("astro:page-load", checkStatus);
   })();
 </script>
-
-<style>
-  .wol-box {
-    margin: 0.25rem 0;
-  }
-  .wol-actions {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-  }
-  .wol-status-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-top: 0.4rem;
-  }
-  .wol-actions button,
-  .wol-status-row button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28rem;
-    padding: 0.22rem 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1.1;
-    cursor: pointer;
-    border-radius: 4px;
-  }
-  .wol-actions button:disabled,
-  .wol-status-row button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
-  .btn-icon {
-    width: 12px;
-    height: 12px;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-  #status-pdl87
