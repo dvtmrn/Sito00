@@ -1,12 +1,89 @@
 ---
-title: Utility
-description: xxxx
+interface Props {
+  label?: string;
+  command: string;
+}
+const { label, command } = Astro.props;
 ---
 
-### SSH Raspberry Pi 3B
-```bash
-ssh dvtmrn@RPI3B
+<button type="button" class="copy-row" data-cmd={command} title="Clicca per copiare">
+  {label && <span class="copy-label">{label}</span>}
+  <code class="copy-cmd">{command}</code>
+  <span class="copy-status">Copia</span>
+</button>
 
-### Utility Docker
-```bash
-docker compose ps
+<script>
+  document.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement | null;
+    const row = target?.closest('.copy-row') as HTMLButtonElement | null;
+    if (!row) return;
+
+    const cmd = row.dataset.cmd;
+    if (!cmd) return;
+
+    try {
+      await navigator.clipboard.writeText(cmd);
+      const status = row.querySelector('.copy-status');
+      if (status) {
+        status.textContent = 'Copiato!';
+        row.classList.add('copied');
+        setTimeout(() => {
+          status.textContent = 'Copia';
+          row.classList.remove('copied');
+        }, 1500);
+      }
+    } catch {
+      // Fallback per contesti non HTTPS
+      const ta = document.createElement('textarea');
+      ta.value = cmd;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+  });
+</script>
+
+<style>
+  .copy-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    margin: 0.4rem 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-gray-6);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .copy-row:hover {
+    border-color: var(--sl-color-accent);
+  }
+  .copy-label {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+    min-width: 120px;
+  }
+  .copy-cmd {
+    flex: 1;
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: 0.9rem;
+  }
+  .copy-status {
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .copy-row.copied {
+    border-color: #22c55e;
+  }
+  .copy-row.copied .copy-status {
+    color: #22c55e;
+  }
+</style>
