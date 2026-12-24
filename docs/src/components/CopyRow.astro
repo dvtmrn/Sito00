@@ -1,1 +1,132 @@
+---
+interface Props {
+  label?: string;
+  command: string;
+}
+
+const { label, command } = Astro.props;
+---
+
+<button type="button" class="copy-row" data-cmd={command} title="Clicca per copiare">
+  {label && <span class="copy-label">{label}</span>}
+  <code class="copy-cmd">{command}</code>
+  <span class="copy-status" aria-live="polite">Copia</span>
+</button>
+
+<script>
+  (() => {
+    const win = window as unknown as { __copyRowBound?: boolean };
+    if (win.__copyRowBound) return;
+    win.__copyRowBound = true;
+
+    const timers = new WeakMap<HTMLElement, number>();
+
+    const showCopied = (row: HTMLElement) => {
+      const status = row.querySelector('.copy-status');
+      if (!status) return;
+
+      const prevTimer = timers.get(row);
+      if (prevTimer) window.clearTimeout(prevTimer);
+
+      status.textContent = 'Copiato!';
+      row.classList.add('copied');
+
+      const nextTimer = window.setTimeout(() => {
+        status.textContent = 'Copia';
+        row.classList.remove('copied');
+        timers.delete(row);
+      }, 1500);
+
+      timers.set(row, nextTimer);
+    };
+
+    document.addEventListener('click', async (e) => {
+      const target = e.target as HTMLElement | null;
+      const row = target?.closest('.copy-row') as HTMLButtonElement | null;
+      if (!row) return;
+
+      const cmd = row.dataset.cmd;
+      if (!cmd) return;
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(cmd);
+        } else {
+          throw new Error('Clipboard API unavailable');
+        }
+        showCopied(row);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = cmd;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) showCopied(row);
+      }
+    });
+  })();
+</script>
+
+<style>
+  .copy-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    margin: 0.4rem 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-gray-6);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .copy-row:hover {
+    border-color: var(--sl-color-accent);
+  }
+
+  .copy-row:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  .copy-label {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+
+  .copy-cmd {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: 0.9rem;
+  }
+
+  .copy-status {
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .copy-row.copied {
+    border-color: #22c55e;
+  }
+
+  .copy-row.copied .copy-status {
+    color: #22c55e;
+  }
+</style>
 
