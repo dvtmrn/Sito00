@@ -93,6 +93,11 @@ export default defineConfig({
               link: 'https://true.mdv0.workers.dev',
               attrs: { target: '_blank', rel: 'noopener' },
             },
+            {
+              label: 'FileBrowser rpi3b',
+              link: 'https://fb.mdv0.workers.dev',
+              attrs: { target: '_blank', rel: 'noopener' },
+            },            
           ],
         },
         {
