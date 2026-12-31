@@ -48,6 +48,11 @@ export default defineConfig({
               link: 'https://true.dvtmrn.com',
               attrs: { target: '_blank', rel: 'noopener' },
             },
+            {
+              label: 'FileBrowser rpi3b',
+              link: 'https://fb.dvtmrn.com',
+              attrs: { target: '_blank', rel: 'noopener' },
+            },            
           ],
         },
         {
